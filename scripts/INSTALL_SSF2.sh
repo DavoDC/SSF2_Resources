@@ -414,7 +414,7 @@ echo ""
 install "wget"
 
 # Go into folder
-cd "$installPath"
+cd "$installPath" || { echo "ERROR: Could not enter the install folder '$installPath'. Stopping."; exit 1; }
 
 ## Extract download URLs
 echo "Extracting download URLs from official site.."
@@ -487,7 +487,7 @@ if [ "$native" = true ]; then
 		tar -xf $patt_native --one-top-level
 
 		# Go into created folder
-		cd SSF2BetaLinux.*/
+		cd SSF2BetaLinux.*/ || { echo "ERROR: Could not enter the SSF2BetaLinux folder. The download may have failed to extract. Stopping."; exit 1; }
 
 		# Run fix script
 		echo "Running fix script..."
@@ -588,7 +588,7 @@ if [ "$wine_port" = true ]; then
 		unzip -qq $patt_wine_port
 
 		# Go into created folder
-		cd SSF2BetaWindows.32bit.*.portable
+		cd SSF2BetaWindows.32bit.*.portable || { echo "ERROR: Could not enter the SSF2BetaWindows folder. The download may have failed to extract. Stopping."; exit 1; }
 	fi
 
 	# Print advice regarding bashrc functions
