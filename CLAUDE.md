@@ -5,7 +5,7 @@
 - `scripts/` - user-facing files only (INSTALL_SSF2.sh, TRUST_SSF2_HERE.sh, etc.)
 - `tests/` - developer tests, not intended for end users
 - `files/` - misc SSF2-related files (.desktop shortcuts, rulesets, etc.)
-- `docs/` - the hosted Player Guide (`docs/Player_Guide/`)
+- `docs/` - the hosted Player Guide (`docs/Player_Guide/`); its editing rules are in `docs/Player_Guide/CLAUDE.md`
 
 ## Conventions
 
