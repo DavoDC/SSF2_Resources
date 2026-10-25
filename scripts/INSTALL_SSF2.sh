@@ -143,6 +143,25 @@ function extractDwlUrl() {
 
 
 
+### Helper Function: requireDwlUrl()
+# Stop with a clear message if no download URL was found on the official page
+# Argument 1: Extracted download URL (may be empty)
+# Argument 2: Regex pattern used to find it
+function requireDwlUrl() {
+	if [[ -n "$1" ]]; then
+		return 0
+	fi
+
+	echo ""
+	echo "ERROR: Could not find a download link on the official download page."
+	echo "Page checked: $offURL"
+	echo "Pattern used: $2"
+	echo "The page layout may have changed. Please check the page for the download link,"
+	echo "or report this at: https://github.com/DavoDC/LinuxFiles/issues"
+	exit 1
+}
+
+
 ### Helper Function: downloadWithFallback()
 # Download a file, with a dot-form fallback for SSF2 CDN version URL mismatches
 # The CDN sometimes links v1.x.x when the file lives at v.1.x.x or vice versa
@@ -413,13 +432,15 @@ dwlURL=""
 
 
 # Extract from HTML
+dwlPatt=""
 if [ "$native" = true ]; then
-	dwlURL="$(extractDwlUrl $patt_native)"
+	dwlPatt=$patt_native
 elif [ "$wine_inst" = true ]; then
-	dwlURL="$(extractDwlUrl $patt_wine_inst)"
+	dwlPatt=$patt_wine_inst
 elif [ "$wine_port" = true ]; then
-	dwlURL="$(extractDwlUrl $patt_wine_port)"	
+	dwlPatt=$patt_wine_port
 fi
+dwlURL="$(extractDwlUrl $dwlPatt)"
 
 # Remove HTML download
 rm $offURLfile
@@ -438,6 +459,7 @@ if [[ "$DRY_RUN" == "true" ]]; then
     fi
     echo ""
 else
+    requireDwlUrl "$dwlURL" "$dwlPatt"
     downloadWithFallback "$dwlURL"
 fi
 
