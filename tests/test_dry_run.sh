@@ -1,32 +1,60 @@
 #!/usr/bin/env bash
 # Tests for dry-run mode in INSTALL_SSF2.sh
 # Usage: bash tests/test_dry_run.sh
-# Run from any directory - mocks curl, no network calls
+# Run from any directory - no network calls: curl and wget are PATH shims that
+# record each call and print canned output. A bash function mock does not reach
+# the script's own shell, so the shims are what the script really runs.
 
 PASS=0
 FAIL=0
 INSTALL_SCRIPT="$(cd "$(dirname "$0")" && pwd)/../scripts/INSTALL_SSF2.sh"
 
-# --- mock curl for URL checks ---
-MOCK_CURL_HTTP_CODE="200"
-curl() {
-    # Handle: curl -sI -o /dev/null -w "%{http_code}" <url>
-    if [[ "$*" == *"-w"*"%{http_code}"* ]]; then
-        echo "$MOCK_CURL_HTTP_CODE"
-        return 0
-    fi
-    # Handle: curl -s <url> -o <file>  (page fetch - write empty HTML)
-    local out_file=""
-    local args=("$@")
-    for i in "${!args[@]}"; do
-        if [[ "${args[$i]}" == "-o" ]]; then
-            out_file="${args[$((i+1))]}"
-        fi
-    done
-    [[ -n "$out_file" ]] && echo "" > "$out_file"
-    return 0
-}
-export -f curl
+# --- PATH shims for network tools (fake curl/wget prepended to PATH) ---
+SHIM_DIR="$(mktemp -d)"
+SHIM_CALL_LOG="$SHIM_DIR/calls.log"       # one line per shim invocation
+SHIM_RESOLVE_LOG="$SHIM_DIR/resolve.log"  # `command -v` results seen inside the script's own shell
+SHIM_RESOLVE_ENV="$SHIM_DIR/resolve-check.sh"
+trap 'rm -rf "$SHIM_DIR"' EXIT
+export MOCK_CURL_HTTP_CODE="200"
+export SHIM_CALL_LOG SHIM_RESOLVE_LOG
+
+cat > "$SHIM_DIR/curl" <<'EOF'
+#!/usr/bin/env bash
+# Fake curl: record the call, print canned output, never touch the network.
+echo "curl $*" >> "$SHIM_CALL_LOG"
+# HEAD check: curl -sI -o /dev/null -w "%{http_code}" <url>
+if [[ "$*" == *"%{http_code}"* ]]; then
+    echo "$MOCK_CURL_HTTP_CODE"
+    exit 0
+fi
+# Page fetch: curl -s <url> -o <file> (write empty HTML to the -o target)
+prev=""
+for arg in "$@"; do
+    [[ "$prev" == "-o" ]] && echo "" > "$arg"
+    prev="$arg"
+done
+exit 0
+EOF
+
+cat > "$SHIM_DIR/wget" <<'EOF'
+#!/usr/bin/env bash
+# Fake wget: record the call, create the -O target empty, never touch the network.
+echo "wget $*" >> "$SHIM_CALL_LOG"
+prev=""
+for arg in "$@"; do
+    [[ "$prev" == "-O" ]] && echo "" > "$arg"
+    prev="$arg"
+done
+exit 0
+EOF
+
+cat > "$SHIM_RESOLVE_ENV" <<'EOF'
+# BASH_ENV: sourced at the start of the script's own bash process, before any script code.
+echo "curl=$(command -v curl) wget=$(command -v wget)" > "$SHIM_RESOLVE_LOG"
+EOF
+
+chmod +x "$SHIM_DIR/curl" "$SHIM_DIR/wget"
+export PATH="$SHIM_DIR:$PATH"
 
 # --- source install() and printDryBanner() from the script ---
 # We only source the function definitions, not the top-level script body
@@ -68,7 +96,41 @@ assert_exit() {
     fi
 }
 
+assert_true() {
+    local label="$1"; shift
+    if "$@"; then
+        echo "  PASS: $label"
+        ((PASS++))
+    else
+        echo "  FAIL: $label (command failed: $*)"
+        ((FAIL++))
+    fi
+}
+
+# Checks the shim record after an integration run. A real curl or wget call
+# bypasses the shims, so it shows up as a missing record line and fails here.
+assert_shim_record() {
+    local label="$1"
+    assert_contains "$label script resolves curl and wget to shims" \
+        "curl=$SHIM_DIR/curl wget=$SHIM_DIR/wget" "$(cat "$SHIM_RESOLVE_LOG" 2>/dev/null)"
+    assert_true "$label page fetch recorded (curl -s URL -o file)" \
+        grep -qE '^curl -s [^ ]+ -o ' "$SHIM_CALL_LOG"
+    assert_true "$label HEAD check recorded (curl -sI ... -w %{http_code})" \
+        grep -qF "curl -sI -o /dev/null -w %{http_code} " "$SHIM_CALL_LOG"
+    local curl_calls wget_calls
+    curl_calls=$(grep -c '^curl ' "$SHIM_CALL_LOG" 2>/dev/null)
+    wget_calls=$(grep -c '^wget ' "$SHIM_CALL_LOG" 2>/dev/null)
+    assert_exit "$label exactly 2 curl calls recorded" "2" "${curl_calls:-0}"
+    assert_exit "$label no wget calls recorded" "0" "${wget_calls:-0}"
+}
+
 echo "=== dry-run mode tests ==="
+echo ""
+
+# --- PATH: the shim must win on PATH before any test runs ---
+echo "PATH: curl and wget resolve to the shims"
+assert_contains "PATH curl resolves to shim" "$SHIM_DIR/curl" "$(command -v curl)"
+assert_contains "PATH wget resolves to shim" "$SHIM_DIR/wget" "$(command -v wget)"
 echo ""
 
 # --- T1: printDryBanner emits DRY RUN label ---
@@ -117,12 +179,16 @@ assert_contains "T4 DRY_RUN=true preserved" "DRY_RUN=true" "$result"
 
 # Integration tests read the log file (more reliable than stdout capture with tee)
 # The script writes a log file to the working dir; we read that after the run.
-# Mocks (curl, dpkg-query) are unset before each integration run to avoid interference.
+# The dpkg-query function mock is unset before each integration run. curl and wget
+# come from the PATH shims, which are exported, so the script's own shell uses them.
 
 run_and_read_log() {
     local temp_dir="$1" input="$2" env_prefix="${3:-}"
+    : > "$SHIM_CALL_LOG"
+    : > "$SHIM_RESOLVE_LOG"
     (
-        unset -f curl dpkg-query 2>/dev/null
+        unset -f dpkg-query 2>/dev/null
+        export BASH_ENV="$SHIM_RESOLVE_ENV"
         cd "$temp_dir" && eval "$env_prefix bash \"$INSTALL_SCRIPT\" <<< \"$input\"" > /dev/null 2>&1
     )
     # bash does not guarantee tee (from exec > >(tee...)) finishes before script exit.
@@ -144,6 +210,7 @@ out=$(run_and_read_log "$TEMP_DIR" "C" "OSTYPE=msys")
 rm -rf "$TEMP_DIR"
 assert_contains "T5 DRY RUN MODE banner shown" "DRY RUN MODE" "$out"
 assert_not_contains "T5 script did not exit with Linux-only message" "This script is for Linux only" "$out"
+assert_shim_record "T5"
 
 # --- T6: DRY_RUN=true -> script shows HEAD check result ---
 echo ""
@@ -153,6 +220,7 @@ out=$(run_and_read_log "$TEMP_DIR" "C" "DRY_RUN=true")
 rm -rf "$TEMP_DIR"
 assert_contains "T6 HEAD check performed" "HEAD check" "$out"
 assert_contains "T6 HTTP code shown" "HTTP" "$out"
+assert_shim_record "T6"
 
 echo ""
 echo "==================================="
