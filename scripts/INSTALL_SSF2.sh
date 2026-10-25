@@ -64,6 +64,14 @@ patt_native="SSF2BetaLinux.*.tar"
 patt_wine_inst="SSF2BetaSetup.32bit.*.exe" 
 patt_wine_port="SSF2BetaWindows.32bit.*.portable.zip"
 
+# Fixed local names for the downloads: wget -O saves each file under its name here,
+# and extraction uses the same name, so a different server-side file name cannot
+# make extraction silently find nothing
+dwl_native_file="SSF2-native-download.tar"
+dwl_wine_inst_file="SSF2-wine-installer-download.exe"
+dwl_wine_port_file="SSF2-wine-portable-download.zip"
+native_dir="SSF2BetaLinux"
+
 # For coloured printing - only when stdout is a terminal, so piped output has no raw codes
 if [ -t 1 ]; then
 	yellow='\033[0;33m'
@@ -169,10 +177,11 @@ function requireDwlUrl() {
 # Argument 1: Download URL
 function downloadWithFallback() {
 	local url="$1"
+	local out_file="$2"
 	local alt_url
 
 	echo "Downloading: $url"
-	if wget "$url"; then
+	if wget -O "$out_file" "$url"; then
 		return 0
 	fi
 
@@ -188,7 +197,31 @@ function downloadWithFallback() {
 	echo ""
 	echo "Download failed. SSF2 CDN has a known dot mismatch in version URLs."
 	echo "Retrying with alternate URL: $alt_url"
-	wget "$alt_url"
+	wget -O "$out_file" "$alt_url"
+}
+
+
+### Helper Function: extractNativeArchive()
+# Unpack the native download into the fixed folder, then go into it
+# Extracts by the name wget saved the file under, never by a glob over the download folder
+# Argument 1: Downloaded archive file name
+function extractNativeArchive() {
+	tar -xf "$1" --one-top-level="$native_dir"
+
+	# Go into created folder
+	cd "$native_dir" || { echo "ERROR: Could not enter the SSF2BetaLinux folder. The download may have failed to extract. Stopping."; exit 1; }
+}
+
+
+### Helper Function: extractWinPortableArchive()
+# Unpack the Wine portable download, then go into the folder it contains
+# Extracts by the name wget saved the file under, never by a glob over the download folder
+# Argument 1: Downloaded zip file name
+function extractWinPortableArchive() {
+	unzip -qq "$1"
+
+	# Go into the folder inside the zip
+	cd SSF2BetaWindows.32bit.*.portable || { echo "ERROR: Could not enter the SSF2BetaWindows folder. The download may have failed to extract. Stopping."; exit 1; }
 }
 
 
@@ -433,12 +466,16 @@ dwlURL=""
 
 # Extract from HTML
 dwlPatt=""
+dwlFile=""
 if [ "$native" = true ]; then
 	dwlPatt=$patt_native
+	dwlFile=$dwl_native_file
 elif [ "$wine_inst" = true ]; then
 	dwlPatt=$patt_wine_inst
+	dwlFile=$dwl_wine_inst_file
 elif [ "$wine_port" = true ]; then
 	dwlPatt=$patt_wine_port
+	dwlFile=$dwl_wine_port_file
 fi
 dwlURL="$(extractDwlUrl "$dwlPatt")"
 
@@ -448,7 +485,7 @@ rm "$offURLfile"
 
 # Download chosen SSF2 version file
 if [[ "$DRY_RUN" == "true" ]]; then
-    printDryBanner "wget $dwlURL"
+    printDryBanner "wget -O $dwlFile $dwlURL"
     echo "HEAD-checking URL accessibility..."
     http_code=$(curl -sI -o /dev/null -w "%{http_code}" "$dwlURL")
     echo "HEAD check: HTTP $http_code"
@@ -460,7 +497,7 @@ if [[ "$DRY_RUN" == "true" ]]; then
     echo ""
 else
     requireDwlUrl "$dwlURL" "$dwlPatt"
-    downloadWithFallback "$dwlURL"
+    downloadWithFallback "$dwlURL" "$dwlFile"
 fi
 
 # Space
@@ -480,14 +517,11 @@ if [ "$native" = true ]; then
 	echo ""
 	install "tar"
 	if [[ "$DRY_RUN" == "true" ]]; then
-		printDryBanner "tar -xf $patt_native --one-top-level"
-		printDryBanner "cd SSF2BetaLinux.*/"
+		printDryBanner "tar -xf $dwl_native_file --one-top-level=$native_dir"
+		printDryBanner "cd $native_dir/"
 		printDryBanner "chmod u+x trust-ssf2.sh && ./trust-ssf2.sh (fix script)"
 	else
-		tar -xf $patt_native --one-top-level
-
-		# Go into created folder
-		cd SSF2BetaLinux.*/ || { echo "ERROR: Could not enter the SSF2BetaLinux folder. The download may have failed to extract. Stopping."; exit 1; }
+		extractNativeArchive "$dwl_native_file"
 
 		# Run fix script
 		echo "Running fix script..."
@@ -550,9 +584,9 @@ if [ "$wine_inst" = true ]; then
 
 	# Open Windows installer with Wine
 	if [[ "$DRY_RUN" == "true" ]]; then
-		printDryBanner "wine $patt_wine_inst"
+		printDryBanner "wine $dwl_wine_inst_file"
 	else
-		wine $patt_wine_inst
+		wine "$dwl_wine_inst_file"
 	fi
 
 	# Give advice
@@ -582,13 +616,10 @@ if [ "$wine_port" = true ]; then
 	echo ""
 	install "unzip"
 	if [[ "$DRY_RUN" == "true" ]]; then
-		printDryBanner "unzip -qq $patt_wine_port"
+		printDryBanner "unzip -qq $dwl_wine_port_file"
 		printDryBanner "cd SSF2BetaWindows.32bit.*.portable"
 	else
-		unzip -qq $patt_wine_port
-
-		# Go into created folder
-		cd SSF2BetaWindows.32bit.*.portable || { echo "ERROR: Could not enter the SSF2BetaWindows folder. The download may have failed to extract. Stopping."; exit 1; }
+		extractWinPortableArchive "$dwl_wine_port_file"
 	fi
 
 	# Print advice regarding bashrc functions
