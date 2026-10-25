@@ -10,6 +10,7 @@ bash tests/test_ansi_log.sh
 bash tests/test_empty_url_guard.sh
 bash tests/test_quoted_paths.sh
 bash tests/test_cd_guards.sh
+bash tests/test_repo_refs.sh
 ```
 
 Tests use mocked `wget`/`curl` - no network calls, no downloads.

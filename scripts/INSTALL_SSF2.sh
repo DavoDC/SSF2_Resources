@@ -28,7 +28,7 @@
 ### 1. Open the folder where you want SSF2 to be installed with your File Manager GUI.
 ####  - Note: A folder named 'SSF2' will be created here
 ### 2. Right click in it and select "Open in Terminal".
-### 3. Paste in this command to get the script: "wget https://github.com/DavoDC/LinuxFiles/raw/main/Scripts/SSF2/INSTALL_SSF2.sh"
+### 3. Paste in this command to get the script: "wget https://github.com/DavoDC/SSF2_Resources/raw/main/scripts/INSTALL_SSF2.sh"
 ### 4. Enable the script using: "chmod u+x INSTALL_SSF2.sh"
 ### 5. Run the script using: "./INSTALL_SSF2.sh" and follow the prompts
 ###
@@ -157,7 +157,7 @@ function requireDwlUrl() {
 	echo "Page checked: $offURL"
 	echo "Pattern used: $2"
 	echo "The page layout may have changed. Please check the page for the download link,"
-	echo "or report this at: https://github.com/DavoDC/LinuxFiles/issues"
+	echo "or report this at: https://github.com/DavoDC/SSF2_Resources/issues"
 	exit 1
 }
 
@@ -313,7 +313,7 @@ else
             echo "Unsupported distro: ${PRETTY_NAME:-unknown}"
             echo "Supported distros: Debian, Ubuntu, Linux Mint, Pop!_OS (and other Ubuntu/Debian derivatives), Fedora, Arch Linux."
             echo "To request support for your distro, open an issue at:"
-            echo "https://github.com/DavoDC/LinuxFiles/issues"
+            echo "https://github.com/DavoDC/SSF2_Resources/issues"
             exit 1
             ;;
     esac
