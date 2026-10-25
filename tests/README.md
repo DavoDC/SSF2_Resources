@@ -6,6 +6,7 @@ Run from any directory:
 ```bash
 bash tests/test_download_fallback.sh
 bash tests/test_dry_run.sh
+bash tests/test_ansi_log.sh
 ```
 
 Tests use mocked `wget`/`curl` - no network calls, no downloads.

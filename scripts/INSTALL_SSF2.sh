@@ -64,9 +64,14 @@ patt_native="SSF2BetaLinux.*.tar"
 patt_wine_inst="SSF2BetaSetup.32bit.*.exe" 
 patt_wine_port="SSF2BetaWindows.32bit.*.portable.zip"
 
-# For coloured printing
-yellow='\033[0;33m'
-nc='\033[0m'
+# For coloured printing - only when stdout is a terminal, so piped output has no raw codes
+if [ -t 1 ]; then
+	yellow='\033[0;33m'
+	nc='\033[0m'
+else
+	yellow=''
+	nc=''
+fi
 
 # Dry run mode - show steps but skip execution (set via env var or auto on Windows)
 DRY_RUN="${DRY_RUN:-false}"
@@ -168,6 +173,14 @@ function downloadWithFallback() {
 }
 
 
+### Helper Function: stripAnsi()
+# Filter stdin to stdout with terminal escape codes (colour, clear-screen) removed
+# Used for the log file so it stays plain text even when run from a terminal
+function stripAnsi() {
+	sed -u 's/\x1b\[[0-9;?]*[A-Za-z]//g'
+}
+
+
 ### Helper Function: printYellow()
 # Prints a string in yellow
 # Argument 1: String
@@ -232,13 +245,15 @@ function printDryBanner() {
 
 
 ### Starting message
-clear
+if [ -t 1 ]; then
+	clear
+fi
 echo "#### INSTALL SSF2 ON LINUX #### - by davo#1776"
 echo ""
 
-### Start logging to file
+### Start logging to file (terminal keeps colours, the log file gets plain text)
 LOG_FILE="./ssf2-install-$(date +%Y%m%d-%H%M%S).log"
-exec > >(tee -a "$LOG_FILE") 2>&1
+exec > >(tee -a >(stripAnsi >> "$LOG_FILE")) 2>&1
 echo "Log file: $LOG_FILE"
 echo ""
 
