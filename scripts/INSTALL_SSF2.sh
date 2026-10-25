@@ -90,7 +90,7 @@ function isNotInstalled() {
 	case "$PKG_MANAGER" in
 		apt)
 			# Original Debian/Ubuntu check - unchanged
-			check=$(dpkg-query -W --showformat='${Status}\n' $1|grep "install ok installed")
+			check=$(dpkg-query -W --showformat='${Status}\n' "$1"|grep "install ok installed")
 			if [ "" = "$check" ]; then
 				return 0;
 			else
@@ -118,13 +118,13 @@ function install() {
 	fi
 
 	# If not installed
-	if isNotInstalled $1; then
+	if isNotInstalled "$1"; then
 
 		# Install it unattended
 		case "$PKG_MANAGER" in
-			apt)    sudo apt install $1 -y ;;
-			dnf)    sudo dnf install $1 -y ;;
-			pacman) sudo pacman -S --noconfirm $1 ;;
+			apt)    sudo apt install "$1" -y ;;
+			dnf)    sudo dnf install "$1" -y ;;
+			pacman) sudo pacman -S --noconfirm "$1" ;;
 		esac
 	fi
 }
@@ -135,8 +135,8 @@ function install() {
 # Argument 1: Regex Pattern for Version
 function extractDwlUrl() {
 	
-	url="$(cat $offURLfile | grep -Eo '(http|https)://[a-zA-Z0-9./?=_%:-]*' | \
-	sort -u | grep 'https://cdn.supersmashflash.com/ssf2/downloads' | grep $1 )"
+	url="$(cat "$offURLfile" | grep -Eo '(http|https)://[a-zA-Z0-9./?=_%:-]*' | \
+	sort -u | grep 'https://cdn.supersmashflash.com/ssf2/downloads' | grep "$1" )"
 
 	echo "$url"
 }
@@ -401,7 +401,7 @@ script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 installPath=$script_dir/SSF2
 
 # Make folder (or do nothing if it exists already)
-mkdir -p $installPath
+mkdir -p "$installPath"
 
 
 
@@ -414,7 +414,7 @@ echo ""
 install "wget"
 
 # Go into folder
-cd $installPath
+cd "$installPath"
 
 ## Extract download URLs
 echo "Extracting download URLs from official site.."
@@ -424,7 +424,7 @@ echo ""
 if [[ "$DRY_RUN" == "true" ]]; then
     curl -s "$offURL" -o "$offURLfile"
 else
-    wget -q $offURL -O $offURLfile
+    wget -q "$offURL" -O "$offURLfile"
 fi
 
 # Holder
@@ -440,10 +440,10 @@ elif [ "$wine_inst" = true ]; then
 elif [ "$wine_port" = true ]; then
 	dwlPatt=$patt_wine_port
 fi
-dwlURL="$(extractDwlUrl $dwlPatt)"
+dwlURL="$(extractDwlUrl "$dwlPatt")"
 
 # Remove HTML download
-rm $offURLfile
+rm "$offURLfile"
 
 
 # Download chosen SSF2 version file
