@@ -18,8 +18,7 @@
 ###   Basic support (not tested - package names may differ):
 ###     Fedora, RHEL, CentOS Stream (uses dnf)
 ###     Arch Linux, Manjaro, EndeavourOS (uses pacman)
-###     Note: libcanberra-gtk-module and libnss3 use Debian names - install
-###     the equivalent manually if the game fails to start on these distros.
+###     Note: package names are mapped to the Fedora/Arch equivalents (see pkgName).
 ###     Note: Wine is installed as a single package on Fedora/Arch (32-bit included).
 ###
 ###   Unsupported: script prints a message and exits cleanly.
@@ -41,6 +40,10 @@
 
 
 
+
+
+# Stop on any failed command, unset variable or failed pipe stage
+set -euo pipefail
 
 
 ########## GLOBAL VARIABLES
@@ -115,24 +118,43 @@ function isNotInstalled() {
 }
 
 
+### Helper Function: pkgName()
+# Map a Debian package name to the name used by the current package manager
+# Argument 1: Debian Package Name
+function pkgName() {
+	case "$PKG_MANAGER:$1" in
+		dnf:libcanberra-gtk-module)    echo "libcanberra-gtk3" ;;
+		dnf:libnss3)                   echo "nss" ;;
+		dnf:winbind)                   echo "samba-winbind" ;;
+		pacman:libcanberra-gtk-module) echo "libcanberra" ;;
+		pacman:libnss3)                echo "nss" ;;
+		pacman:winbind)                echo "samba" ;;
+		*)                             echo "$1" ;;
+	esac
+}
+
+
 ### Helper Function: install()
 # Given a package name, install if it isn't installed
 # Argument 1: Package Name
 function install() {
 
+	local pkg
+	pkg="$(pkgName "$1")"
+
 	if [[ "$DRY_RUN" == "true" ]]; then
-		printDryBanner "sudo install $1"
+		printDryBanner "sudo install $pkg"
 		return 0
 	fi
 
 	# If not installed
-	if isNotInstalled "$1"; then
+	if isNotInstalled "$pkg"; then
 
 		# Install it unattended
 		case "$PKG_MANAGER" in
-			apt)    sudo apt install "$1" -y ;;
-			dnf)    sudo dnf install "$1" -y ;;
-			pacman) sudo pacman -S --noconfirm "$1" ;;
+			apt)    sudo apt install "$pkg" -y ;;
+			dnf)    sudo dnf install "$pkg" -y ;;
+			pacman) sudo pacman -S --noconfirm "$pkg" ;;
 		esac
 	fi
 }
@@ -144,7 +166,7 @@ function install() {
 function extractDwlUrl() {
 	
 	url="$(cat "$offURLfile" | grep -Eo '(http|https)://[a-zA-Z0-9./?=_%:-]*' | \
-	sort -u | grep 'https://cdn.supersmashflash.com/ssf2/downloads' | grep "$1" )"
+	sort -u | grep 'https://cdn.supersmashflash.com/ssf2/downloads' | grep "$1" || true )"
 
 	echo "$url"
 }
@@ -187,8 +209,10 @@ function downloadWithFallback() {
 
 	# Toggle dot after 'v' in version segment and retry
 	if [[ "$url" =~ v\.[0-9] ]]; then
+		# shellcheck disable=SC2001 # capture group needs sed
 		alt_url=$(sed 's/v\.\([0-9]\)/v\1/' <<< "$url")
 	elif [[ "$url" =~ v[0-9] ]]; then
+		# shellcheck disable=SC2001 # capture group needs sed
 		alt_url=$(sed 's/v\([0-9]\)/v.\1/' <<< "$url")
 	else
 		printDownloadError "$url"
@@ -288,7 +312,7 @@ function stripAnsi() {
 # Prints a string in yellow
 # Argument 1: String
 function printYellow() {
-	printf "${yellow}$1${nc}"
+	printf '%b' "${yellow}$1${nc}"
 }
 
 
@@ -306,7 +330,7 @@ function giveBashrcAdvice() {
 	echo "To make starting it easier, you can add a function to your '~/.bashrc' file."
 	echo "If you add this to your '~/.bashrc' file, you can start SSF2 from anywhere."
 	printYellow " function $2 {"
-    printYellow "\n    cd "$(pwd)""
+    printYellow "\n    cd \"$(pwd)\""
     printYellow "\n    $1"
 	printYellow "\n }"
 	echo ""
@@ -379,8 +403,12 @@ fi
 
 ### Detect distro and set package manager
 if [[ "$DRY_RUN" == "true" ]]; then
-    PKG_MANAGER="apt"
-    echo "(Dry run: simulating Debian/Ubuntu with apt)"
+    PKG_MANAGER="${DRY_RUN_PKG_MANAGER:-apt}"
+    if [[ "$PKG_MANAGER" == "apt" ]]; then
+        echo "(Dry run: simulating Debian/Ubuntu with apt)"
+    else
+        echo "(Dry run: simulating package manager $PKG_MANAGER)"
+    fi
     echo ""
 else
     if [ ! -f /etc/os-release ]; then
@@ -388,8 +416,9 @@ else
         exit 1
     fi
 
+    # shellcheck source=/dev/null
     . /etc/os-release
-    case "$ID $ID_LIKE" in
+    case "${ID:-} ${ID_LIKE:-}" in
         *debian*|*ubuntu*) PKG_MANAGER="apt"    ;;
         *fedora*|*rhel*|*centos*) PKG_MANAGER="dnf" ;;
         *arch*)            PKG_MANAGER="pacman"  ;;
@@ -402,7 +431,7 @@ else
             ;;
     esac
 
-    echo "Detected distro: $PRETTY_NAME (package manager: $PKG_MANAGER)"
+    echo "Detected distro: ${PRETTY_NAME:-${ID:-unknown}} (package manager: $PKG_MANAGER)"
     echo ""
 fi
 
@@ -420,7 +449,7 @@ echo "If you are not sure, choose/type 'C'."
 echo ""
 echo "Type the letter of your desired version and press enter."
 echo "Choice (A or B or C):"
-read chosen_version
+read -r chosen_version || true
 
 
 ### Check choice and process user input
@@ -457,7 +486,7 @@ echo ""
 
 # Notify/confirm
 echo "Installing $version_desc..."
-read -p "Press any key to continue......"
+read -r -p "Press any key to continue......" || true
 echo ""
 
 
@@ -485,7 +514,8 @@ script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 installPath=$script_dir/SSF2
 
 # Make folder (or do nothing if it exists already)
-mkdir -p "$installPath"
+# (a failure is reported by the cd guard below)
+mkdir -p "$installPath" || true
 
 
 
@@ -506,9 +536,9 @@ echo ""
 
 # Download official download page as HTML
 if [[ "$DRY_RUN" == "true" ]]; then
-    curl -s "$offURL" -o "$offURLfile"
+    curl -s "$offURL" -o "$offURLfile" || true
 else
-    wget -q "$offURL" -O "$offURLfile"
+    wget -q "$offURL" -O "$offURLfile" || { echo "ERROR: Could not fetch the download page $offURL. Check your internet connection and try again."; exit 1; }
 fi
 
 # Holder
@@ -538,7 +568,7 @@ rm "$offURLfile"
 if [[ "$DRY_RUN" == "true" ]]; then
     printDryBanner "wget -O $dwlFile $dwlURL"
     echo "HEAD-checking URL accessibility..."
-    http_code=$(curl -sI -o /dev/null -w "%{http_code}" "$dwlURL")
+    http_code=$(curl -sI -o /dev/null -w "%{http_code}" "$dwlURL" || true)
     echo "HEAD check: HTTP $http_code"
     if [[ "$http_code" == "200" ]]; then
         echo "URL is valid and reachable."
@@ -619,6 +649,7 @@ if [ "$wine_inst" = true  ] || [ "$wine_port" = true  ]; then
 	else
 		# On Fedora/Arch, wine includes 32-bit support in the main package
 		install "wine"
+		install "winbind"
 	fi
 
 fi
@@ -632,7 +663,7 @@ if [ "$wine_inst" = true ]; then
 	# Notify
 	echo "An installer window will soon appear."
 	echo "You will need to follow the prompts."
-	read -p "Press any key when you're ready....."
+	read -r -p "Press any key when you're ready....." || true
 
 	# Open Windows installer with Wine
 	if [[ "$DRY_RUN" == "true" ]]; then
@@ -697,7 +728,7 @@ if [ "$wine_inst" = true  ] || [ "$wine_port" = true  ]; then
 	if [[ "$DRY_RUN" == "true" ]]; then
 		echo "/home/YOUR_USER/.wine/drive_c/users/YOUR_USER/SSF2Replays"
 	else
-		echo "/home/$USER/.wine/drive_c/users/$USER/SSF2Replays"
+		echo "/home/${USER:-$(whoami)}/.wine/drive_c/users/${USER:-$(whoami)}/SSF2Replays"
 	fi
 fi
 
@@ -716,11 +747,11 @@ echo "You can now remove the downloaded archive/installer if you wish,"
 echo "to free up space, now that installation has finished,"
 echo "using the following command:"
 if [ "$native" = true ]; then
-	giveRemoveAdvice $patt_native
+	giveRemoveAdvice "$patt_native"
 elif [ "$wine_inst" = true ]; then
-	giveRemoveAdvice $patt_wine_inst
+	giveRemoveAdvice "$patt_wine_inst"
 elif [ "$wine_port" = true ]; then
-	giveRemoveAdvice $patt_wine_port
+	giveRemoveAdvice "$patt_wine_port"
 fi
 echo ""
 echo ""

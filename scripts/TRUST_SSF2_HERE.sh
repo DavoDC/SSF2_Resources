@@ -58,7 +58,7 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 DATA_DIR=$SCRIPT_DIR/data
 
 # Create settings file (or append to it)
-echo $DATA_DIR >> $SETTINGS_DIR/SSF2.cfg
+echo "$DATA_DIR" >> "$SETTINGS_DIR/SSF2.cfg"
 
 # Notify user
 echo "RUNNING LINUX SSF2 FIX - by davo#1776"

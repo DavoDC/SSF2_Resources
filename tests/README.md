@@ -18,3 +18,4 @@ bash tests/test_strict_mode.sh
 ```
 
 Tests use mocked `wget`/`curl` - no network calls, no downloads.
+test_strict_mode.sh also runs shellcheck when it is installed (or set SHELLCHECK to its path); CI always runs it.
