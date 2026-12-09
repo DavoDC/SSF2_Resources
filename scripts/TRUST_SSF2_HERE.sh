@@ -45,17 +45,25 @@ if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" ]]; then
     exit 1
 fi
 
+# Retrieve the directory in which this script is running
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
+
+# Determine the SSF2 Data folder path (the script must be run next to it)
+DATA_DIR=$SCRIPT_DIR/data
+
+# Stop before writing anything if this is not a native SSF2 folder
+if [[ ! -d "$DATA_DIR" ]]; then
+    echo "ERROR: No 'data' folder found in '$SCRIPT_DIR'."
+    echo "Put this script in your native Linux SSF2 folder (the one with the 'data' folder and the SSF2 program) and run it there."
+    echo "Nothing was changed."
+    exit 1
+fi
+
 # Store the Adobe Flash Player setting file directory path
 SETTINGS_DIR=~/.macromedia/Flash_Player/'#Security'/FlashPlayerTrust
 
 # Make settings file directory folders (or do nothing if it exists already)
-mkdir -p $SETTINGS_DIR
-
-# Retrieve the directory in which this script is running
-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
-
-# Determine the SSF2 Data folder path (assuming the script is being ran next to it)
-DATA_DIR=$SCRIPT_DIR/data
+mkdir -p "$SETTINGS_DIR"
 
 # Create settings file (or append to it)
 echo "$DATA_DIR" >> "$SETTINGS_DIR/SSF2.cfg"
