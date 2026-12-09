@@ -215,13 +215,22 @@ function requireDwlUrl() {
 # The CDN sometimes links v1.x.x when the file lives at v.1.x.x or vice versa
 # Tries the original URL first; if wget fails, retries with the alternate dot form
 # Argument 1: Download URL
+### Helper Function: urlReachable()
+# Quick check (no download) that a URL answers, so a bad URL fails in seconds
+# instead of after a long download timeout.
+# Argument 1: URL
+function urlReachable() {
+	wget --spider -q --timeout=10 --tries=1 "$1"
+}
+
+
 function downloadWithFallback() {
 	local url="$1"
 	local out_file="$2"
 	local alt_url
 
 	echo "Downloading: $url"
-	if wget -O "$out_file" "$url"; then
+	if urlReachable "$url" && wget -O "$out_file" "$url"; then
 		return 0
 	fi
 
@@ -240,7 +249,7 @@ function downloadWithFallback() {
 	echo ""
 	echo "Download failed. SSF2 CDN has a known dot mismatch in version URLs."
 	echo "Retrying with alternate URL: $alt_url"
-	if wget -O "$out_file" "$alt_url"; then
+	if urlReachable "$alt_url" && wget -O "$out_file" "$alt_url"; then
 		return 0
 	fi
 	printDownloadError "$url" "$alt_url"
