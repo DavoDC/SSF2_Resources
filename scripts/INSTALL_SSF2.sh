@@ -191,13 +191,56 @@ function downloadWithFallback() {
 	elif [[ "$url" =~ v[0-9] ]]; then
 		alt_url=$(sed 's/v\([0-9]\)/v.\1/' <<< "$url")
 	else
+		printDownloadError "$url"
 		return 1
 	fi
 
 	echo ""
 	echo "Download failed. SSF2 CDN has a known dot mismatch in version URLs."
 	echo "Retrying with alternate URL: $alt_url"
-	wget -O "$out_file" "$alt_url"
+	if wget -O "$out_file" "$alt_url"; then
+		return 0
+	fi
+	printDownloadError "$url" "$alt_url"
+	return 1
+}
+
+
+### Helper Function: printDownloadError()
+# Explain a failed download: every URL tried, and what the user can do next
+# Arguments: every URL tried
+function printDownloadError() {
+	echo ""
+	echo "ERROR: Download failed."
+	for tried_url in "$@"; do
+		echo "URL tried: $tried_url"
+	done
+	echo "Check your internet connection and try again."
+	echo "Open the URL in a browser to see if the file exists, or report this at: https://github.com/DavoDC/SSF2_Resources/issues"
+}
+
+
+### Helper Function: verifyDownload()
+# Reject a download that is missing, tiny, or a truncated tar archive, before extraction
+# Argument 1: Downloaded file name
+function verifyDownload() {
+	local file="$1"
+	local min_bytes=1048576
+	local size=0
+
+	if [ -f "$file" ]; then
+		size=$(wc -c < "$file")
+	fi
+
+	if [ "$size" -lt "$min_bytes" ] || { [[ "$file" == *.tar ]] && ! tar -tf "$file" > /dev/null 2>&1; }; then
+		echo ""
+		echo "ERROR: The downloaded file '$file' looks incomplete ($size bytes)."
+		echo "The download was probably cut off. Delete it and run the script again."
+		echo "If this keeps happening, report it at: https://github.com/DavoDC/SSF2_Resources/issues"
+		return 1
+	fi
+
+	return 0
 }
 
 
@@ -206,6 +249,14 @@ function downloadWithFallback() {
 # Extracts by the name wget saved the file under, never by a glob over the download folder
 # Argument 1: Downloaded archive file name
 function extractNativeArchive() {
+	# Move any previous install aside instead of extracting over it
+	if [ -e "$native_dir" ]; then
+		local old_dir
+		old_dir="$native_dir.old-$(date +%Y%m%d-%H%M%S)"
+		mv "$native_dir" "$old_dir" || { echo "ERROR: Could not move the old $native_dir folder aside. Stopping."; exit 1; }
+		echo "Moved the previous install to '$old_dir' (delete it once the new version works)."
+	fi
+
 	tar -xf "$1" --one-top-level="$native_dir"
 
 	# Go into created folder
@@ -497,7 +548,8 @@ if [[ "$DRY_RUN" == "true" ]]; then
     echo ""
 else
     requireDwlUrl "$dwlURL" "$dwlPatt"
-    downloadWithFallback "$dwlURL" "$dwlFile"
+    downloadWithFallback "$dwlURL" "$dwlFile" || exit 1
+    verifyDownload "$dwlFile" || exit 1
 fi
 
 # Space
