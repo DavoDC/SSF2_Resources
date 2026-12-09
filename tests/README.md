@@ -15,6 +15,7 @@ bash tests/test_download_name.sh
 bash tests/test_download_guards.sh
 bash tests/test_pkg_map.sh
 bash tests/test_strict_mode.sh
+bash tests/test_error_paths.sh
 ```
 
 Tests use mocked `wget`/`curl` - no network calls, no downloads.
