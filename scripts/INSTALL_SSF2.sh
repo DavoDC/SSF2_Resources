@@ -114,7 +114,25 @@ function isNotInstalled() {
 		pacman)
 			pacman -Q "$1" &>/dev/null && return 1 || return 0
 			;;
+		*)
+			echo "ERROR: Unsupported package manager '$PKG_MANAGER'. Stopping." >&2
+			exit 1
+			;;
 	esac
+}
+
+
+### Helper Function: aptUpdate()
+# Refresh apt package lists. On failure print a status line and the last
+# error lines instead of hiding them, then carry on (installs may still work).
+function aptUpdate() {
+	local out
+	if out=$(sudo apt update 2>&1); then
+		echo "Package lists updated."
+	else
+		echo "WARNING: 'sudo apt update' failed, so Wine may not install. Last lines:"
+		printf '%s\n' "$out" | tail -n 5
+	fi
 }
 
 
@@ -468,7 +486,7 @@ elif [ "$chosen_version" = "C" ] || [ "$chosen_version" = "c"  ]; then
 else
 	echo "Invalid choice!"
 	echo "Please run the script again"
-	exit
+	exit 1
 fi
 
 
@@ -640,8 +658,8 @@ if [ "$wine_inst" = true  ] || [ "$wine_port" = true  ]; then
 			# Enable 32-bit packages (Debian/Ubuntu only)
 			sudo dpkg --add-architecture i386
 
-			# Update package lists with new 32 bit packages (quietly)
-			sudo apt update > /dev/null 2>&1
+			# Update package lists with new 32 bit packages (errors are reported)
+			aptUpdate
 		fi
 		install "wine"
 		install "wine32"
