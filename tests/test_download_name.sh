@@ -28,6 +28,8 @@ cat > "$SHIM_DIR/wget" <<'EOF'
 #!/usr/bin/env bash
 # Fake wget: record the call, then write the prebuilt archive to the -O target
 echo "wget $*" >> "$SHIM_CALL_LOG"
+# A --spider reachability check fetches nothing: report the URL as reachable
+[[ " $* " == *" --spider "* ]] && exit 0
 out=""
 prev=""
 for arg in "$@"; do
@@ -82,6 +84,7 @@ fi
 
 # --- load the names and functions under test from the script ---
 eval "$(grep -E '^(native_dir|dwl_native_file|dwl_wine_port_file|patt_native)=' "$INSTALL_SCRIPT")"
+source <(awk '/^function urlReachable/,/^\}/' "$INSTALL_SCRIPT")
 source <(awk '/^function downloadWithFallback/,/^\}/' "$INSTALL_SCRIPT")
 source <(awk '/^function extractNativeArchive/,/^\}/' "$INSTALL_SCRIPT")
 source <(awk '/^function extractWinPortableArchive/,/^\}/' "$INSTALL_SCRIPT")

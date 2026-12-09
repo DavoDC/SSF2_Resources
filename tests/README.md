@@ -17,6 +17,7 @@ bash tests/test_pkg_map.sh
 bash tests/test_strict_mode.sh
 bash tests/test_error_paths.sh
 bash tests/test_trust_location.sh
+bash tests/test_url_precheck.sh
 ```
 
 Tests use mocked `wget`/`curl` - no network calls, no downloads.

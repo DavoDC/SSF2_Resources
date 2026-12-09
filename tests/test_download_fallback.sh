@@ -26,6 +26,7 @@ export -f wget
 INSTALL_SCRIPT="$(dirname "$0")/../scripts/INSTALL_SSF2.sh"
 # Extract only downloadWithFallback (source the whole file is too invasive)
 # Instead, define the function inline - kept in sync with INSTALL_SSF2.sh manually
+source <(awk '/^function urlReachable/,/^\}/' "$INSTALL_SCRIPT")
 source <(awk '/^function downloadWithFallback/,/^\}/' "$INSTALL_SCRIPT")
 
 # Fixed local name that wget -O saves to (the script passes its own, see dwl_*_file)

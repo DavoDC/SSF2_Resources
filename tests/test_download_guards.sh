@@ -20,6 +20,7 @@ wget() {
 export -f wget
 
 # --- source the functions under test ---
+source <(awk '/^function urlReachable/,/^\}/' "$INSTALL_SCRIPT")
 source <(awk '/^function downloadWithFallback/,/^\}/' "$INSTALL_SCRIPT")
 source <(awk '/^function printDownloadError/,/^\}/' "$INSTALL_SCRIPT")
 source <(awk '/^function verifyDownload/,/^\}/' "$INSTALL_SCRIPT")
