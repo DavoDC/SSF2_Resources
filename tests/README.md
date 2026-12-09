@@ -12,6 +12,7 @@ bash tests/test_quoted_paths.sh
 bash tests/test_cd_guards.sh
 bash tests/test_repo_refs.sh
 bash tests/test_download_name.sh
+bash tests/test_download_guards.sh
 ```
 
 Tests use mocked `wget`/`curl` - no network calls, no downloads.
