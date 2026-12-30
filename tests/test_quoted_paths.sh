@@ -56,7 +56,7 @@ exit 0
 STUB
 chmod +x "$STUB_DIR/curl"
 
-run_out=$(cd "$WORK_DIR" && PATH="$STUB_DIR:$PATH" bash "$SPACED_DIR/INSTALL_SSF2.sh" <<< "C" 2>&1)
+run_out=$(cd "$WORK_DIR" && PATH="$STUB_DIR:$PATH" DRY_RUN=true bash "$SPACED_DIR/INSTALL_SSF2.sh" <<< "C" 2>&1)
 result=$?
 [[ -d "$SPACED_DIR/SSF2" ]] && install_dir_ok="yes" || install_dir_ok="no"
 assert "T2 install folder created inside the spaced folder" "yes" "$install_dir_ok"
