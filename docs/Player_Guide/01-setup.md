@@ -49,7 +49,7 @@ Solution:
 * Try installing to the default location (Program Files) instead of a location like Documents.  
 * Try using the Portable version.
 
-*Issue: “During installation, I get an error like: ‘The drive or UNC share you selected does not exist or is not accessible. Please select another.”* ([Screenshot](https://drive.google.com/file/d/1S4etEyegRbCLdYpkM7odO8LIaB-Mgi0s/view?usp=sharing)).
+*Issue: “During installation, I get an error like: ‘The drive or UNC share you selected does not exist or is not accessible. Please select another.”* ([Screenshot](images/install_drive_error.png)).
 
 Solution:
 
@@ -64,7 +64,7 @@ Solution:
 * Get the right bitness version of SSF2.  
 * See [this part](#111-windows) of the guide for details.
 
-*Issue: “After running SSF2, you get a popup that says: ‘Security alert: The internet site that will be shown uses a certificate that already expired or is not yet valid. Do you wish to continue?’”* ([Screenshot](https://drive.google.com/file/d/1SgkBEmm96J51FHaeIHy_M98efwyTJwN8/view?usp=sharing)).
+*Issue: “After running SSF2, you get a popup that says: ‘Security alert: The internet site that will be shown uses a certificate that already expired or is not yet valid. Do you wish to continue?’”* ([Screenshot](images/security_cert_error.png)).
 
 Solution:
 

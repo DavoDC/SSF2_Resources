@@ -10,6 +10,22 @@ RULE_RE = re.compile(r"^(#{1,6}[ \t*]*)?-{3,}[ \t*]*$")
 BLOCK_RE = re.compile(r"^( {4,})`?([^\n`]*\{)`?[ \t]*\n((?:.*\n)*?)\1`?\}`?[ \t]*\n", re.MULTILINE)
 
 
+#: Google Drive file id -> the copy kept in this repo (path relative to the guide folder).
+HOSTED = {
+    "1S4etEyegRbCLdYpkM7odO8LIaB-Mgi0s": "images/install_drive_error.png",
+    "1SgkBEmm96J51FHaeIHy_M98efwyTJwN8": "images/security_cert_error.png",
+    "15asbzrF_-IEAt7VxpxK-2SnuO-axi4EB": "images/find_replays_win_r.png",
+}
+DRIVE_RE = re.compile(r"https://drive\.google\.com/(?:file/d/|uc\?(?:export=\w+&)?id=)([\w-]+)[^)\s\"]*")
+# The Doc links to the files on GitHub; inside the guide those are relative.
+GITHUB_RE = re.compile(r"https://github\.com/DavoDC/SSF2_Resources/(?:blob|raw)/main/docs/Player_Guide/(images/[^)\s\"?#]+)[^)\s\"]*")
+
+
+def localise(text):
+    text = DRIVE_RE.sub(lambda m: HOSTED.get(m[1], m[0]), text)
+    return GITHUB_RE.sub(r"\1", text)
+
+
 def slug(heading):
     """The anchor GitHub gives a heading, from its Markdown source."""
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
@@ -201,7 +217,7 @@ def nest_contents(pages):
 
 def clean(pages, bookmarks=None):
     """pages is {file name: markdown}; links between sections need them all at once."""
-    pages = {name: renumber(IMAGE_HEADING_RE.sub(lambda m: m[1].rstrip(" *\t"), text)) for name, text in pages.items()}
+    pages = {name: renumber(IMAGE_HEADING_RE.sub(lambda m: m[1].rstrip(" *\t"), localise(text))) for name, text in pages.items()}
     cleaned, targets = {}, {}
     for name, text in pages.items():
         lines = [

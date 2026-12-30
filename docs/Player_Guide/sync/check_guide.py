@@ -81,6 +81,8 @@ def problems(pages, folder):
             if unicodedata.category(char) in ("Co", "Cc", "Cn") and char not in "\n\t" or char == "\ufffd":
                 found.append(f"{name}: unprintable character U+{ord(char):04X}")
         for target in re.findall(r'<a href="([^"]+)"', body):
+            if "drive.google.com" in target:
+                found.append(f"{name}: Google Drive link, host the file in images/: {target}")
             if re.match(r"[a-z]+:", target):
                 continue
             path, _, anchor = unquote(target).partition("#")

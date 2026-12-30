@@ -124,5 +124,32 @@ class CheckTest(unittest.TestCase):
             self.assertEqual(problems({"a.md": "# A\n\n[x](#a)\n"}, Path(folder)), [])
 
 
+class HostedFileTest(unittest.TestCase):
+    def test_drive_and_github_links_to_hosted_files_become_relative(self):
+        from clean_markdown import HOSTED
+
+        drive_id, path = next(iter(HOSTED.items()))
+        github = f"https://github.com/DavoDC/SSF2_Resources/blob/main/docs/Player_Guide/{path}"
+        text = (
+            f"[a](https://drive.google.com/file/d/{drive_id}/view?usp=sharing) [b]({github}) "
+            f"[c](https://drive.google.com/uc?export=download&id={drive_id})\n"
+        )
+        self.assertEqual(clean({"a.md": text})["a.md"], f"[a]({path}) [b]({path}) [c]({path})\n")
+
+    def test_every_hosted_file_is_in_the_repo(self):
+        from clean_markdown import HOSTED
+
+        folder = Path(__file__).resolve().parent.parent / "docs/Player_Guide"
+        self.assertEqual([p for p in HOSTED.values() if not (folder / p).is_file()], [])
+
+    @unittest.skipUnless(importlib.util.find_spec("markdown_it"), "markdown-it-py not installed")
+    def test_drive_link_is_reported(self):
+        from check_guide import problems
+
+        with tempfile.TemporaryDirectory() as folder:
+            page = "[x](https://drive.google.com/file/d/abc/view)\n"
+            self.assertIn("Google Drive link", "\n".join(problems({"a.md": page}, Path(folder))))
+
+
 if __name__ == "__main__":
     unittest.main()

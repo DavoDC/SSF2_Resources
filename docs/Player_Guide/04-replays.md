@@ -35,7 +35,7 @@ Check out this Reddit post: [Fixing the Replay Autosave Date Day Glitch/Error : 
 
 Here is a fast way to find replays on Windows that generally always works:
 
-1. Press the Windows key and R (Should [look like the image below](https://drive.google.com/file/d/15asbzrF_-IEAt7VxpxK-2SnuO-axi4EB/view)).  
+1. Press the Windows key and R (Should [look like the image below](images/find_replays_win_r.png)).  
 2. Paste in `"C:\Users\\%username%\\SSF2Replays"`  (with or without quotes) (uses environment variable)  
 3. Press OK/Enter.  
 4. Now you may make a shortcut or a [Quick Access shortcut](https://www.windowscentral.com/how-use-quick-access-file-explorer-windows-10) to your autosaved replays. 

@@ -2,6 +2,10 @@
 
 The [Google Doc](https://docs.google.com/document/d/1l5VrAaWmLozu9qnwdjz6MGA9GyurlkgNF8t72eZ4-54) is the source of truth. Edit the Doc, never the section files or images here, because the next sync overwrites them.
 
+## Linked files
+
+Files the guide links to live in `images/`, not on Google Drive. `HOSTED` in `clean_markdown.py` maps each old Drive id to its repo file, and the sync also turns the Doc's GitHub links to these files back into relative links. To host another file, save it in `images/` under a descriptive name (not `imageN.png`, which the sync manages) and add it to `HOSTED`. `check_guide.py` reports any Drive link that is left.
+
 ## Sync
 
 ```bash
