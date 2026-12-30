@@ -1,6 +1,6 @@
 # Tests
 
-Developer tests for `scripts/INSTALL_SSF2.sh`. Not intended for end users.
+Developer tests for `scripts/INSTALL_SSF2.sh` and the Player Guide sync. Not intended for end users.
 
 Run from any directory:
 ```bash
@@ -18,6 +18,7 @@ bash tests/test_strict_mode.sh
 bash tests/test_error_paths.sh
 bash tests/test_trust_location.sh
 bash tests/test_url_precheck.sh
+bash tests/test_guide_sync.sh
 ```
 
 Tests use mocked `wget`/`curl` - no network calls, no downloads.

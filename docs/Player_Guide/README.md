@@ -25,10 +25,10 @@ The Google Doc is the authoritative version. This clone exists for version contr
 
 ## Syncing with the Google Doc
 
-When the Google Doc is updated:
-1. Export as Markdown to `RAW/` (gitignored)
-2. Split by section and replace the numbered MD files
-3. Copy updated images to `images/`, run `oxipng -o 4 images/*.png` for lossless compression
-4. Commit the changes
+Edit the Google Doc, then run:
 
-See `sync/SYNC_PROCESS.md` for the full conversion process.
+```bash
+python docs/Player_Guide/sync/sync_guide.py
+```
+
+Review with `git diff` and commit. See [sync/SYNC_PROCESS.md](sync/SYNC_PROCESS.md) for details.
