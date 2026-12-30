@@ -6,13 +6,15 @@ This is a GitHub-hosted clone split into sections. See [README.md](README.md).
 
 ---
 
-![](images/image1.png)
+<img src="images/image1.png" width="720">
 
 # 
 
 # SSF2 Player Guide
 
-## **Author:** davo1776 *Direct message or ping me on Discord for any suggestions or comments.*
+## **Author:** davo1776
+
+*This guide is also available in Markdown format in the [SSF2 Resources](https://github.com/DavoDC/SSF2_Resources) repository on GitHub.*
 
 ## ---
 

@@ -44,15 +44,15 @@ To set up a Switch Pro controller on Windows:
   * **Note:** A common reason why it may not be seen by the game is opening the game *\*before\** connecting the controller or having steam/dolphin (or any other program that uses your controller) open.  
 * Press the Windows Key and R, and type “joy.cpl”. Then press OK
 
-  ![](images/image6.png)
+  <img src="images/image6.png" width="396">
 
 * Ensure your controller shows up in that mini list and is highlighted, then click Properties
 
-  ![](images/image7.png)
+  <img src="images/image7.png" width="372">
 
 * Under the Settings tab, press the “Calibrate..” button
 
-  ![](images/image8.png)
+  <img src="images/image8.png" width="399">
 
 * Follow the input wizard prompts.   
 * Open SSF2 with the controller connected and it should work fine. The Control Panel process just described can help if your controller is acting up in general.  
@@ -88,7 +88,7 @@ If your controller is causing your character to do the wrong moves and it feels 
 * Try bigger dead zone values in settings.  
 * The controller settings menu will look like this:
 
-![](images/image9.png)
+<img src="images/image9.png" width="450">
 
 ---
 
@@ -96,13 +96,13 @@ If your controller is causing your character to do the wrong moves and it feels 
 
 ---
 
-### **![](images/image10.png)**
+### **<img src="images/image10.png" width="598">**
 
 ### ---
 
 ### **2.3.1 Sounds Settings** {#2.3.1-sounds-settings}
 
-![](images/image11.png)
+<img src="images/image11.png" width="486">
 
 I recommend keeping Sound on and the highest relative to the others, because it can help you play.
 
@@ -123,7 +123,7 @@ Having your graphics settings turned up too high can cause lag, both offline and
 
 This is my personal recommendation for graphics settings:
 
-**![](images/image12.png)**
+**<img src="images/image12.png" width="524">**
 
 * To lower your graphics settings, go to the Main Menu \-\> Options \-\> Quality \-\> Select minimum. This will suffice, but if you want to go a step further, open up Advanced Settings, and integrate the points below.  
 * Ensure “Fullscreen Quality” is on “**Hardware (Speed)**”. This setting is the **most influential** on speed/performance, much more so than any other setting. It creates a minor blurring effect but you’ll get used to this, especially on a smaller screen. The large speed boost is worth it.  
@@ -135,7 +135,7 @@ This is my personal recommendation for graphics settings:
 
 ### **2.3.3 Controls Settings** {#2.3.3-controls-settings}
 
-**![](images/image13.png)**
+**<img src="images/image13.png" width="426">**
 
 Keyboard players often turn **Tap Jump** and **Auto-Dash** on (although competitive players often [turn off Tap Jump](https://medium.com/@smashflashbackroom/so-you-want-to-play-ssf2-how-to-control-the-game-with-a-keyboard-dc2935567c7b)).
 

@@ -10,11 +10,11 @@ SSF2 stores replays in **two** scenarios.
 
 The **first** scenario is when the “Save Replay” button is used after a match in the results screen. 
 
-* ![](images/image24.png)
+* <img src="images/image24.png" width="475">
 
 The **second** scenario is when “**Autosave Replays**” is enabled in the “Data” menu (see below) and the results screen has been passed. 
 
-* ![](images/image25.png)  
+* <img src="images/image25.png" width="217">  
 * If you close the game during the results screen, the autosave may not apply. So be sure to proceed to the character select screen, or beyond.  
 * See the [next section](#4.2-finding-autosaved-replays) for how to find the autosaved replays.  
 * With this setting on, you will accumulate many replays, but they are extremely small and so won’t affect your PC much at all. You can look at [my collection of replays](https://github.com/DavoDC/SSF2Replays) to see how small they are.  
@@ -46,7 +46,7 @@ Here is a fast way to find replays on Windows that generally always works:
 3. Press OK/Enter.  
 4. Now you may make a shortcut or a [Quick Access shortcut](https://www.windowscentral.com/how-use-quick-access-file-explorer-windows-10) to your autosaved replays. 
 
-![](images/image26.png)
+<img src="images/image26.png" width="332">
 
 ---
 
@@ -153,26 +153,26 @@ Here is some advice from the pins of the [\#ssf2-replays](https://discord.com/ch
 
 1. Download Format Factory by visiting the [official download site](http://www.pcfreetime.com/formatfactory/index.php?language=en)  
    1. Press the Download button as shown below  
-   2. ![](images/image27.png)  
+   2. <img src="images/image27.png" width="315">  
    3. As you can see, FormatFactory can do many other useful things as well, like convert between a very wide range of file formats (e.g. MP4 to MP3).
 
       
 
 2. Install Format Factory by running the downloaded installer  
-   * ![](images/image28.png)  
+   * <img src="images/image28.png" width="334">  
    * There are some adverts in the installer for other software (See below).  
    * But you can just decline these, or remove them after if you accidentally accepted them.  
-   * ![](images/image29.png)
+   * <img src="images/image29.png" width="349">
 
 2. Open Format Factory’s Screen Recorder  
    * Search “Screen Record” in Windows and open the result:  
-     * ![](images/image30.png)  
+     * <img src="images/image30.png" width="189">  
    * Alternatively, you can open Format Factory and select Screen Record in the Video menu, as shown [here](https://www.youtube.com/watch?v=y0VqVZuFQRA).  
    * You should now see the Screen Recorder menu.   
-   * ![](images/image31.png)  
+   * <img src="images/image31.png" width="342">  
    * Click the Settings gear and adjust your settings.   
      * I recommend something like:  
-     * ![](images/image32.png)  
+     * <img src="images/image32.png" width="543">  
      * Be sure to press Ok on each of the three settings tabs to save your settings
 
 3. Prepare your computer/settings/game  
@@ -186,14 +186,14 @@ Here is some advice from the pins of the [\#ssf2-replays](https://discord.com/ch
 
 4. Start recording your screen  
    * Select the square lasso icon, then ‘Window’, then click the SSF2 window. A red outline of the whole window should be shown.  
-   * ![](images/image33.png)  
+   * <img src="images/image33.png" width="450">  
    * Click the red button to start the recording.  
    * The Screen Recorder menu will shift to the background, out of sight.
 
      
 
 5. Load the replay into SSF2 via the “Vault” menu.  
-   * ![](images/image34.png)
+   * <img src="images/image34.png" width="426">
 
      
 
@@ -216,7 +216,7 @@ Here is some advice from the pins of the [\#ssf2-replays](https://discord.com/ch
    * Once installed, open the video with it.  
    * In the “Range” option, click the dropdown, select “Seconds”, and enter your start and finish times.  
    * I recommend the Fast1080p30 preset and the Web Optimised setting.  
-   * ![](images/image35.png)
+   * <img src="images/image35.png" width="374">
 
 10. Combine videos if desired. You may want to join several replays together.  
     * You can use the [Video Joiner](https://youtu.be/bY_oe7Q78fI) packaged with Format Factory.  

@@ -32,7 +32,7 @@ Thank you to:
 
 * To standardise the formatting of links, use Extensions \-\> Link Style \-\> Update document.
 
-  * ![](images/image36.png)
+  * <img src="images/image36.png" width="392">
 
   * This will replace the hard-to-see dark blue links with the lighter blue links.
 
@@ -44,14 +44,16 @@ Thank you to:
 
 * The document uses a spacing of **1.5**.
 
-  * ![](images/image37.png)
+  * <img src="images/image37.png" width="162">
 
   * Beware when the table of contents is updated, this needs to be re-applied.
 
 * Use heading links instead of bookmarks where possible.
 
-  * ![](images/image38.png)
+  * <img src="images/image38.png" width="252">
 
   * In the link creation dialog, search and select one of the “Tt” options.
+
+FYI This guide is also available in Markdown format in the [SSF2 Resources](https://github.com/DavoDC/SSF2_Resources) repository on GitHub.
 
 **END OF GUIDE**

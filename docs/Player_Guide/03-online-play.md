@@ -10,15 +10,15 @@
    * You may use this [same site](https://mgn.mcleodgaming.com/) to change your account name/email/location in the future.  
    * If you have issues registering your account, please see the [registration issues section](#3.7.1-online-registration-errors).  
 2. Start SSF2 on your PC, get to the Main Menu, and select “**Online**”.  
-   * ![](images/image14.png)  
+   * <img src="images/image14.png" width="410">  
    * **Note:** To play locally (offline), select the “Group” option.  
 3. At the **Online Lobby** screen, log in with the same details you use on the [MGN site](https://mgn.mcleodgaming.com/).   
-   * ![](images/image15.png)  
+   * <img src="images/image15.png" width="375">  
 4. Once signed in, you will see the “lobby”, where each row is a different “room”.  
-   * ![](images/image16.png)  
+   * <img src="images/image16.png" width="389">  
 5. One person, called the “host”, will make a room by pressing “Create A Room”.  
    * Below is how the room creation window looks like.   
-   * ![](images/image17.png)  
+   * <img src="images/image17.png" width="243">  
    * The room name can be almost anything more than 4 letters.  
    * The password can be anything, but keep it short for your opponent’s convenience.  
    * The latency setting should always be on Auto. There is no need to change this.  
@@ -60,7 +60,7 @@
 
 [Discord](https://discord.com/) is where the SSF2 community is most active.
 
-![](images/image18.png)
+<img src="images/image18.png" width="123">
 
 There are many SSF2 [“region servers”](https://www.reddit.com/r/SuperSmashFlash/comments/sto6r6/ssf2_region_servers/) which are extremely useful for finding less laggy SSF2 matches regularly and easily, and they can help you feel a sense of belonging. 
 
@@ -83,7 +83,7 @@ See the table below to find your community/server:
 
 ---
 
-| ![](images/image19.png) | Do not use the ping numbers in the lobby (“lobby ping”) as a measure of good internet\! These numbers are actually the ping to the [MGN](https://mgn.mcleodgaming.com/) servers, not to your opponent.  They do not matter much\! |
+| <img src="images/image19.png" width="76"> | Do not use the ping numbers in the lobby (“lobby ping”) as a measure of good internet\! These numbers are actually the ping to the [MGN](https://mgn.mcleodgaming.com/) servers, not to your opponent.  They do not matter much\! |
 | :---- | :---- |
 
 A better test that is used widely in the community, and in tournaments, is an “[Ookla Speedtest](https://www.speedtest.net/)”. Simply visit the [official Ookla site](https://www.speedtest.net/) and press “Go”, and wait, to get your results. To improve your Ookla results, having a [good type of connection](#3.5-types-of-connections) can help.
@@ -101,7 +101,7 @@ My personal advice:
 * Your “**Ookla ping**” is what matters the most. If your Ookla ping is 15ms or lower, you should be fine. The lower ping the better.  
 * The upload and download speeds are nowhere near as relevant as your ping. Anything above a fairly low threshold of 5 Mbps is fairly decent. This is because SSF2 online does not involve much data transfer. It is only transferring key input data, not videos or images. Hence, the speed of transfer (ping) is *far more important* than the data transfer capacity (download/upload speed).  
 * Here is an Ookla speed test result for a below average ethernet connection.   
-  * ![](images/image20.png)  
+  * <img src="images/image20.png" width="437">  
   * I played on this connection with other fellow Australians hundreds of times and the connection was decent, with fairly low lag.  
   * This demonstrates that, with ethernet, nearby players and a decent connection, you can have a good online experience.
 
@@ -224,7 +224,7 @@ See the [Improving Your Online Experience](#3.2-improving-your-online-experience
 
 While connecting to your opponent in the [Waiting Room](https://mcleodgaming.fandom.com/wiki/Waiting_Room), you may get this warning message: “*P2P Connection failed. Falling back to server-to-server communication…*”, which looks like:
 
-![](images/image21.png)
+<img src="images/image21.png" width="654">
 
 This means that SSF2 ***could not*** successfully establish a **Peer-to-Peer (P2P)** connection, which can occur due to:
 
@@ -239,9 +239,9 @@ The exact cause is often difficult to determine, but the advice in this guide is
 
 This warning message is **not desirable**, as explained below.
 
-| ✅🙂??![](images/image22.png) | By default, SSF2 will attempt a P2P connection, which involves two computers connecting to each other directly. A successful P2P connection is optimal, since it reduces latency by enabling direct communication between peers 🙂.  It often requires both peers/players letting SSF2 through their firewall (See this [guide](https://www.computerhope.com/issues/ch001324.htm)). |
+| ✅🙂??<img src="images/image22.png" width="256"> | By default, SSF2 will attempt a P2P connection, which involves two computers connecting to each other directly. A successful P2P connection is optimal, since it reduces latency by enabling direct communication between peers 🙂.  It often requires both peers/players letting SSF2 through their firewall (See this [guide](https://www.computerhope.com/issues/ch001324.htm)). |
 | :---- | :---- |
-| ❌☹️??![](images/image23.png) | If establishing the **P2P connection fails** (i.e. you receive the warning message), SSF2 will then **fallback** to a **client-server connection**, resulting in **lag** ☹️. The [MGN server](https://mgn.mcleodgaming.com/) (in the [USA](https://en.wikipedia.org/wiki/United_States)) acts as an **intermediary**, adding extra steps for data transmission, resulting in higher latency compared to direct **P2P** communication where data travels more directly between nodes. Additionally, client-server architectures introduce potential bottlenecks and delays as all client requests need to be processed by the central server. |
+| ❌☹️??<img src="images/image23.png" width="264"> | If establishing the **P2P connection fails** (i.e. you receive the warning message), SSF2 will then **fallback** to a **client-server connection**, resulting in **lag** ☹️. The [MGN server](https://mgn.mcleodgaming.com/) (in the [USA](https://en.wikipedia.org/wiki/United_States)) acts as an **intermediary**, adding extra steps for data transmission, resulting in higher latency compared to direct **P2P** communication where data travels more directly between nodes. Additionally, client-server architectures introduce potential bottlenecks and delays as all client requests need to be processed by the central server. |
 
 **Note:** Some players use **VPNs** to attempt to reduce lag by "getting closer" to other players. However, this often backfires, as the VPN acts as a middle-man, essentially *preventing* optimal **P2P** connections and forcing the client-server situation to occur, leading to worsened performance.
 

@@ -125,7 +125,7 @@ The “*E or D key bringing up some other window*” is a very common issue for 
 * A user said: “*I went to keyboard shortcuts and changed dictation to option-command-D and that worked for me*” (TheEntertainer\#4521).  
   * An image of this is shown below.
 
-  * ![](images/image2.png)
+  * <img src="images/image2.png" width="504">
 
 * Another user reported that: *“The fix for this issue only started working once I put SSF2 into my Application folder. It didn't work when I was running the game from the Downloads folder.”* (angel818273737)  
   * This may be because the fix in the [GitHub post](https://github.com/airsdk/Adobe-Runtime-Support/issues/1323#issuecomment-961264195) mentions that it applies for “All Applications”, and Macs only classify programs as that once they are in the folder.
@@ -308,13 +308,13 @@ Solution:
 
 * The shortcut may be near the Terminal app as shown below:
 
-  * ![](images/image3.png)
+  * <img src="images/image3.png" width="498">
 
 * If the launcher stops working, check out [this article](https://beebom.com/how-use-windows-10-apps-chromebook-using-wine/#shortcut).   
 * Alternatively:  
   * Go into the directory where the Wine Installer version is installed:
 
-    * cd "/home/$USER/.wine/drive\_c/Program Files/Super Smash Flash 2 Beta"
+    * cd "/home/\$USER/.wine/drive\_c/Program Files/Super Smash Flash 2 Beta"
 
   * Run “wine SSF2.exe” there.
 
@@ -355,7 +355,7 @@ Solution:
 Solution: 
 
 * This [article](https://dev.to/setevoy/linux-alsa-lib-pcmdmixc1108sndpcmdmixopen-unable-to-open-slave-38on) fixed the problem for me, and I could even run the game with sudo and have working sound.  
-  * Check audio-devices and drivers: lspci \-knn|grep \-iA2 audio  
+  * Check audio-devices and drivers: lspci \-knn\|grep \-iA2 audio  
     * Output can contain lines like: *Kernel driver in use: snd\\\_hda\\\_intel*  
     * Use kernel/driver module name in next step.  
   * Create /etc/modprobe.d/default.conf with contents *like* options snd\_hda\_intel index=1 (needs to be customised for different audio devices/drivers).  
@@ -427,20 +427,20 @@ If you still have a problem, visit the **\#linux-ssf2** channel in the [Linux SS
    * Go to the [official download page](https://www.supersmashflash.com/play/ssf2/downloads/) and find the **Mirror** direct download links.   
      * *This process will not work with the MEGA versions\!*  
    * Right-click on the **desired/correct** **Mirror** version and select “**Copy link address**”, as shown below:  
-     * ![](images/image4.png)  
+     * <img src="images/image4.png" width="498">  
      * **Note:** The image is just an **example**. Your install process will likely involve right-clicking a **different version\!**
 
        
 
 2. Open a terminal in the directory you wish to download your SSF2 file to.  
    * **Method 1 \- Recommended:** Find the folder in your [GUI](https://en.wikipedia.org/wiki/Graphical_user_interface)’s File Manager, right-click, and select “Open in Terminal”. See the image below from Ubuntu. This may not be available in certain distros or Chromebooks.  
-     * ![](images/image5.png)  
+     * <img src="images/image5.png" width="525">  
    * **Method 2 \- Alternative:** Open a default terminal and keep using the “cd”, “ls” and “pwd” commands until you are in the right directory. See [here](https://www.digitalocean.com/community/tutorials/how-to-use-cd-pwd-and-ls-to-explore-the-file-system-on-a-linux-server) for details.
 
 3. In the terminal you opened, type  “wget”, space, and then paste in the link you copied  
    * Sometimes you need to paste with right-click if Ctrl \+ V does not work.  
    * Example usage:  
-   * wget https://cdn.supersmashflash.com/ssf2/downloads/**xxxxxx/SSF2.vX.X.X.X.xxx**  
+   * wget https\://cdn.supersmashflash.com/ssf2/downloads/**xxxxxx/SSF2.vX.X.X.X.xxx**  
      * *Note: **Do not use the example command as is**. Be sure to substitute in an up-to-date link with the version you want, as shown in Step 1\.*  
    * If “wget” is not found, install with: sudo apt-get install wget \-y (for Ubuntu/Debian distros. If you are on a different distro, see [here](https://trendoceans.com/how-to-install-wget-in-all-major-linux-distribution/))
 
