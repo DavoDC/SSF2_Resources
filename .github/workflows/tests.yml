@@ -11,5 +11,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: shellcheck
         run: shellcheck scripts/*.sh
+      - name: Markdown renderer for the guide checks
+        run: pip install markdown-it-py
       - name: Tests
         run: for t in tests/test_*.sh; do echo "== $t"; bash "$t" || exit 1; done

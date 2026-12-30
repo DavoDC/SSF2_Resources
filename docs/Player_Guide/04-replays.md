@@ -1,10 +1,6 @@
-# **4\. Replays** {#4.-replays}
+# **4\. Replays**
 
----
-
-## 4.1 Storage Scenarios {#4.1-storage-scenarios}
-
----
+## 4.1 Storage Scenarios
 
 SSF2 stores replays in **two** scenarios.
 
@@ -16,7 +12,7 @@ The **second** scenario is when “**Autosave Replays**” is enabled in the “
 
 * <img src="images/image25.png" width="217">  
 * If you close the game during the results screen, the autosave may not apply. So be sure to proceed to the character select screen, or beyond.  
-* See the [next section](#4.2-finding-autosaved-replays) for how to find the autosaved replays.  
+* See the [next section](#42-finding-autosaved-replays) for how to find the autosaved replays.  
 * With this setting on, you will accumulate many replays, but they are extremely small and so won’t affect your PC much at all. You can look at [my collection of replays](https://github.com/DavoDC/SSF2Replays) to see how small they are.  
 * Regarding the **Replay Autosave** feature:  
   * It is available on all versions except the Native Linux version.  
@@ -25,7 +21,7 @@ The **second** scenario is when “**Autosave Replays**” is enabled in the “
 
 ---
 
-### **4.1.1 Fixing the Replay Autosave Date Bug** {#4.1.1-fixing-the-replay-autosave-date-bug}
+### **4.1.1 Fixing the Replay Autosave Date Bug**
 
 Have you noticed that the date on autosaved replays is one day ahead in the future compared to when you actually played? I've figured out how to fix that 🙂
 
@@ -33,16 +29,14 @@ Check out this Reddit post: [Fixing the Replay Autosave Date Day Glitch/Error : 
 
 ---
 
-## 4.2 Finding Autosaved Replays {#4.2-finding-autosaved-replays}
+## 4.2 Finding Autosaved Replays
 
----
-
-### **4.2.1 Windows** {#4.2.1-windows}
+### **4.2.1 Windows**
 
 Here is a fast way to find replays on Windows that generally always works:
 
 1. Press the Windows key and R (Should [look like the image below](https://drive.google.com/file/d/15asbzrF_-IEAt7VxpxK-2SnuO-axi4EB/view)).  
-2. Paste in "C:\\Users\\\\%username%\\\\SSF2Replays"  (with or without quotes) (uses environment variable)  
+2. Paste in `"C:\Users\\%username%\\SSF2Replays"`  (with or without quotes) (uses environment variable)  
 3. Press OK/Enter.  
 4. Now you may make a shortcut or a [Quick Access shortcut](https://www.windowscentral.com/how-use-quick-access-file-explorer-windows-10) to your autosaved replays. 
 
@@ -50,45 +44,39 @@ Here is a fast way to find replays on Windows that generally always works:
 
 ---
 
-### **4.2.2 Mac** {#4.2.2-mac}
+### **4.2.2 Mac**
 
 The location of your autosaved replays will be something like:
 
-Mac SSD \> Users \> **\<username\>** \> SSF2Replays
+`Mac SSD > Users > <username> > SSF2Replays`
 
 If you need help finding your user folder, see [this article](https://qr.ae/pG6KYB).
 
 ---
 
-### **4.2.3 Linux** {#4.2.3-linux}
+### **4.2.3 Linux**
 
 For the Wine Linux version (Installer and Portable), the replay folder path will be something like:
 
-/home/david/.wine/drive\_c/users/david/SSF2Replays
+`/home/david/.wine/drive_c/users/david/SSF2Replays`
 
 For the Native Linux version, there is no replay autosave option in the Data menu.
 
 ---
 
-## 4.3 Converting Replays to Video {#4.3-converting-replays-to-video}
+## 4.3 Converting Replays to Video
+
+### **4.3.1 Overview**
+
+SSF2 stores replays in the “**.ssfrec**” format. The majority of the data is just the key inputs used during the game, so conversion to video cannot occur directly. The game’s events must be “recreated” and recorded, using the game and screen record software. See the [next section](#432-screen-record-software-options) for software options.
 
 ---
 
-### **4.3.1 Overview** {#4.3.1-overview}
-
----
-
-SSF2 stores replays in the “**.ssfrec**” format. The majority of the data is just the key inputs used during the game, so conversion to video cannot occur directly. The game’s events must be “recreated” and recorded, using the game and screen record software. See the [next section](#4.3.2-screen-record-software-options) for software options.
-
-### ---
-
-### **4.3.2 Screen Record Software Options** {#4.3.2-screen-record-software-options}
-
-### ---
+### **4.3.2 Screen Record Software Options**
 
 I personally use [Format Factory](http://www.pcfreetime.com/formatfactory/index.php?language=en)’s Screen Recorder, for its simplicity and reliability.
 
-* See the [next section](#4.3.3-using-format-factory’s-screen-recorder) for a detailed guide on using Format Factory’s Screen Recorder. 
+* See the [next section](#433-using-format-factorys-screen-recorder) for a detailed guide on using Format Factory’s Screen Recorder. 
 
 [OBS (Open Broadcaster Software)](https://obsproject.com/) is commonly used, and works on all operating systems.
 
@@ -147,9 +135,7 @@ Here is some advice from the pins of the [\#ssf2-replays](https://discord.com/ch
 
 ---
 
-### **4.3.3 Using Format Factory’s Screen Recorder** {#4.3.3-using-format-factory’s-screen-recorder}
-
----
+### **4.3.3 Using Format Factory’s Screen Recorder**
 
 1. Download Format Factory by visiting the [official download site](http://www.pcfreetime.com/formatfactory/index.php?language=en)  
    1. Press the Download button as shown below  
@@ -231,7 +217,7 @@ Here is some advice from the pins of the [\#ssf2-replays](https://discord.com/ch
 
     * For a short clip, upload directly to Discord.
 
-      * Ensure the file format is “.mp4” so the preview shows up  
+      * Ensure the file format is `“.mp4”` so the preview shows up  
       * If the video is over the 8MB limit, use this [online compressor](https://8mb.video/).
 
 ---

@@ -1,6 +1,4 @@
-# **7\. Remarks** {#7.-remarks}
-
----
+# **7\. Remarks**
 
 This guide was created by **davo1776** with the following aims:
 

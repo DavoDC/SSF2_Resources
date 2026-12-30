@@ -23,10 +23,31 @@ The Web Page export numbers its image files arbitrarily (`image12.png` can be th
 
 `images/sources.json` records a hash of each downloaded image, so compressed files are not reported as changed.
 
+## Formatting clean-up
+
+Google's Markdown export does not render well on GitHub, so `clean_markdown.py` repairs it during the sync:
+
+| Export problem | Fix |
+|----------------|-----|
+| `{#anchor}` text in headings, empty headings, stray `---` | removed |
+| links that only work inside one Google Doc | point at the matching section file and heading |
+| commands set in a code font lose it | backticks restored from the Web Page export |
+| shell blocks shown as prose with backslashes | fenced as `bash` |
+| line breaks shown as unknown symbols | real line breaks |
+| numbered steps shown as plain text, flat contents list | real nested lists |
+
+## Check the rendering
+
+```bash
+python docs/Player_Guide/sync/check_guide.py                        # broken links, headings, symbols
+python docs/Player_Guide/sync/check_guide.py --doc DIR --shots      # also compare with the Doc and screenshot
+```
+
+`DIR` holds the Doc's two exports, saved as `guide.md` and `guide.zip`. Screenshots of each page (and of the Doc, as `doc-NN.png`) go to `docs/Player_Guide/RAW/preview/`. It needs `markdown-it-py`, plus `beautifulsoup4` for `--doc` and `playwright` for `--shots`.
+
+The preview is a close local stand-in for GitHub, not an exact copy. It does not show the Doc's dark theme, colours or centring, which GitHub does not allow.
+
 ## Compression (optional)
 
 If [oxipng](https://github.com/oxipng/oxipng/releases) is on `PATH`, or extracted to `docs/Player_Guide/RAW/oxipng-*/`, new images are compressed losslessly. Without it they are saved as downloaded.
 
-## Known limitation
-
-The table of contents in `index.md` uses Google Doc anchors, which do not navigate between files.

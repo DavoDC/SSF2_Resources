@@ -1,10 +1,6 @@
-# **5\. Resources** {#5.-resources}
+# **5\. Resources**
 
----
-
-## 5.1 General Resources {#5.1-general-resources}
-
----
+## 5.1 General Resources
 
 Sites or platforms to check out:
 
@@ -18,9 +14,7 @@ Sites or platforms to check out:
 
 ---
 
-## 5.2 Competitive Resources {#5.2-competitive-resources}
-
----
+## 5.2 Competitive Resources
 
 For those interested in getting better at the game or playing competitively:
 
@@ -49,9 +43,7 @@ For those interested in getting better at the game or playing competitively:
 
 ---
 
-## 5.3 Character-Specific Resources {#5.3-character-specific-resources}
-
----
+## 5.3 Character-Specific Resources
 
 * Check the pins in the [character channels](https://discord.com/invite/mcleodgaming) if you want character-specific advice.  
 * Find the [wiki page of the character](https://mcleodgaming.fandom.com/wiki/Category:Characters_in_Super_Smash_Flash_2) you are interested in, e.g. [Black Mage](https://mcleodgaming.fandom.com/wiki/Black_Mage_\(Super_Smash_Flash_2\)).  

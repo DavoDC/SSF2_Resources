@@ -1,14 +1,10 @@
-# **3\. Online Play** {#3.-online-play}
+# **3\. Online Play**
 
----
-
-## 3.1 How to Verse People {#3.1-how-to-verse-people}
-
----
+## 3.1 How to Verse People
 
 1. Create a [McLeodGaming Network](https://mgn.mcleodgaming.com/) (MGN) account at [this site](https://mgn.mcleodgaming.com/account/register).  
    * You may use this [same site](https://mgn.mcleodgaming.com/) to change your account name/email/location in the future.  
-   * If you have issues registering your account, please see the [registration issues section](#3.7.1-online-registration-errors).  
+   * If you have issues registering your account, please see the [registration issues section](#371-online-registration-errors).  
 2. Start SSF2 on your PC, get to the Main Menu, and select “**Online**”.  
    * <img src="images/image14.png" width="410">  
    * **Note:** To play locally (offline), select the “Group” option.  
@@ -23,7 +19,7 @@
    * The password can be anything, but keep it short for your opponent’s convenience.  
    * The latency setting should always be on Auto. There is no need to change this.  
    * The **input delay** should:  
-     * Be set to Low for people who are close (same country or region) and have a [good connection](#3.4-checking-internet). This will provide more responsive controls, but will cause lag spikes if the connection is not good enough.
+     * Be set to Low for people who are close (same country or region) and have a [good connection](#34-checking-internet). This will provide more responsive controls, but will cause lag spikes if the connection is not good enough.
 
      * Be set to Normal for people who are a bit further away (neighbouring region), have medium level internet, or people who you had lag spikes with on the “Low” setting.
 
@@ -33,30 +29,23 @@
 6. The other person simply has to join the room with the “Join Room” button.  
 7. From there, follow the prompts (e.g. press space bar when you’ve chosen your character).
 
-## 
-
-## ---
-
-## **3.2** **Improving Your Online Experience** {#3.2-improving-your-online-experience}
-
 ---
+
+## **3.2** **Improving Your Online Experience**
 
 * Ensure your graphics settings are set to ‘minimum’ to reduce [lag](https://mcleodgaming.fandom.com/wiki/Lag#Wi-Fi_lag).  
-  * See the [Graphics Settings section](#2.3.2-quality/graphics-settings) for more details.  
+  * See the [Graphics Settings section](02-configuration.md#232-qualitygraphics-settings) for more details.  
 * Find opponents closer to you on [Discord](https://discord.com/), since distance is a massive factor in online lag.  
-  * I highly recommending checking the [Discord Communities section](#3.3-discord-communities).  
-* Ideally, both you and your opponent should have “[good internet](#3.4-checking-internet)” and a “[good type of connection](#3.5-types-of-connections)”. Please see the relevant sections.  
+  * I highly recommending checking the [Discord Communities section](#33-discord-communities).  
+* Ideally, both you and your opponent should have “[good internet](#34-checking-internet)” and a “[good type of connection](#35-types-of-connections)”. Please see the relevant sections.  
 * Each time before you play, close as many other programs as you can.  
-* Every time you verse a different opponent, restart your SSF2 program. Otherwise, it is quite likely you will get the [“P2P Connection Failed” warning message](#3.8-peer-to-peer-\(p2p\)-connection-failed).  
-* Use the right input delay when hosting your room. See this [bookmark](#bookmark=id.42v5s7bap6kd%20).  
-* I do not recommend “versing randoms” and expecting a good online experience. This is when you join random rooms OR you create a room with no password and let random users join. This is not recommended as these opponents may be very far from you and/or may not have configured their SSF2 properly (e.g. haven’t turned their [graphics settings](#2.3.2-quality/graphics-settings) down). 
-
-
-## ---
-
-## **3.3** **Discord Communities** {#3.3-discord-communities}
+* Every time you verse a different opponent, restart your SSF2 program. Otherwise, it is quite likely you will get the [“P2P Connection Failed” warning message](#38-peer-to-peer-p2p-connection-failed).  
+* Use the right input delay when hosting your room. See this [bookmark](#31-how-to-verse-people).  
+* I do not recommend “versing randoms” and expecting a good online experience. This is when you join random rooms OR you create a room with no password and let random users join. This is not recommended as these opponents may be very far from you and/or may not have configured their SSF2 properly (e.g. haven’t turned their [graphics settings](02-configuration.md#232-qualitygraphics-settings) down). 
 
 ---
+
+## **3.3** **Discord Communities**
 
 [Discord](https://discord.com/) is where the SSF2 community is most active.
 
@@ -79,14 +68,12 @@ See the table below to find your community/server:
 
 ---
 
-## 3.4 Checking Internet {#3.4-checking-internet}
-
----
+## 3.4 Checking Internet
 
 | <img src="images/image19.png" width="76"> | Do not use the ping numbers in the lobby (“lobby ping”) as a measure of good internet\! These numbers are actually the ping to the [MGN](https://mgn.mcleodgaming.com/) servers, not to your opponent.  They do not matter much\! |
 | :---- | :---- |
 
-A better test that is used widely in the community, and in tournaments, is an “[Ookla Speedtest](https://www.speedtest.net/)”. Simply visit the [official Ookla site](https://www.speedtest.net/) and press “Go”, and wait, to get your results. To improve your Ookla results, having a [good type of connection](#3.5-types-of-connections) can help.
+A better test that is used widely in the community, and in tournaments, is an “[Ookla Speedtest](https://www.speedtest.net/)”. Simply visit the [official Ookla site](https://www.speedtest.net/) and press “Go”, and wait, to get your results. To improve your Ookla results, having a [good type of connection](#35-types-of-connections) can help.
 
 The lag clause in the [Alliance Universal ruleset](https://www.whensflash.cx/#ruleset), used for major competitive tournaments, states:
 
@@ -107,9 +94,7 @@ My personal advice:
 
 ---
 
-## 3.5 Types of Connections {#3.5-types-of-connections}
-
----
+## 3.5 Types of Connections
 
 A **Wired/LAN/Ethernet** connection is the **best** type of connection for SSF2. Try to use an Ethernet cable if you can. 
 
@@ -132,9 +117,7 @@ Other types of connections will likely cause [lag](https://mcleodgaming.fandom.c
 
  
 
-## 3.6 Parsec {#3.6-parsec}
-
----
+## 3.6 Parsec
 
 **Resources:**  
 The best Parsec resource I’ve seen is [this awesome guide from Tichampi](https://docs.google.com/document/d/10PKOs70SLbQOQsR2TWbx7UX9_Lf_97KiKlnGcX_7_l4/edit)\!
@@ -151,11 +134,9 @@ The regular SSF2 online is used more by the community and personally, I only use
 
 ---
 
-## 3.7 Online Errors {#3.7-online-errors}
+## 3.7 Online Errors
 
----
-
-### **3.7.1 Online Registration Errors** {#3.7.1-online-registration-errors}
+### **3.7.1 Online Registration Errors**
 
 If you get the “*Error signing up with the provided username and email. Please try again.*” error,   
 it may be due to:
@@ -171,11 +152,9 @@ You can also try:
 * Using a different browser (e.g. [Firefox](https://www.mozilla.org/en-US/firefox/new/), [Edge](https://www.microsoft.com/en-us/edge)).  
 * Using your phone.
 
-### 
+---
 
-### ---
-
-### **3.7.2 Error Code Meanings** {#3.7.2-error-code-meanings}
+### **3.7.2 Error Code Meanings**
 
 These are the official meanings of the SSF2 online errors that are found using the “\!mgnerrors“ command in the [official McLeod Gaming server](https://discord.com/invite/mcleodgaming).
 
@@ -201,7 +180,7 @@ These are the official meanings of the SSF2 online errors that are found using t
 
 ---
 
-### **3.7.3 Error Code Troubleshooting** {#3.7.3-error-code-troubleshooting}
+### **3.7.3 Error Code Troubleshooting**
 
 Note that Error **009** and **004** are often linked. If one person sees 009, it's common for the other person to see 004\.
 
@@ -214,13 +193,11 @@ If you get any error code, both players should:
 
 If the issue persists, you may just be incompatible with your opponent, or too far away from them.
 
-See the [Improving Your Online Experience](#3.2-improving-your-online-experience) section.
+See the [Improving Your Online Experience](#32-improving-your-online-experience) section.
 
 ---
 
-## 3.8 Peer to Peer (P2P) Connection Failed {#3.8-peer-to-peer-(p2p)-connection-failed}
-
----
+## 3.8 Peer to Peer (P2P) Connection Failed
 
 While connecting to your opponent in the [Waiting Room](https://mcleodgaming.fandom.com/wiki/Waiting_Room), you may get this warning message: “*P2P Connection failed. Falling back to server-to-server communication…*”, which looks like:
 
@@ -233,7 +210,7 @@ This means that SSF2 ***could not*** successfully establish a **Peer-to-Peer (P2
 - Network configuration and devices (e.g. modems).  
 - Internet Service Providers (ISPs), etc.  
 - The connection involving more of the above due to excessive distance between players.  
-  * Which I why I recommend versing [nearby players](#3.3-discord-communities).
+  * Which I why I recommend versing [nearby players](#33-discord-communities).
 
 The exact cause is often difficult to determine, but the advice in this guide is still valid.
 

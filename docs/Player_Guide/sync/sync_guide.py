@@ -15,6 +15,7 @@ Exit codes: 0 in sync or updated, 1 drift found by --check, 2 bad export.
 import argparse
 import base64
 import hashlib
+import html
 import io
 import json
 import re
@@ -26,6 +27,9 @@ import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_markdown import clean, code_paragraphs, mark_code  # noqa: E402
 
 DOC_URL = "https://docs.google.com/document/d/1l5VrAaWmLozu9qnwdjz6MGA9GyurlkgNF8t72eZ4-54"
 GUIDE_DIR = Path(__file__).resolve().parent.parent
@@ -74,7 +78,8 @@ def load_export(folder):
 
     with zipfile.ZipFile(io.BytesIO((folder / "guide.zip").read_bytes())) as archive:
         page = next(n for n in archive.namelist() if n.endswith(".html"))
-        tags = IMG_TAG_RE.findall(archive.read(page).decode("utf-8"))
+        page_html = archive.read(page).decode("utf-8")
+        tags = IMG_TAG_RE.findall(page_html)
         if len(tags) != len(refs):
             raise ExportError(f"Markdown export has {len(refs)} images, Web Page export has {len(tags)}.")
 
@@ -89,10 +94,23 @@ def load_export(folder):
                 raise ExportError(f"The two exports disagree about image {number} (shape differs or not a PNG).")
             width = re.search(r"(?<![-\w])width:\s*([\d.]+)px", tag)
             images.append((data, round(float(width[1])) if width else None))
-    return body, images
+    return mark_code(body, code_paragraphs(page_html)), images, bookmarks_in(page_html)
 
 
-def build_pages(body, images):
+def bookmarks_in(page_html):
+    """Map each Doc bookmark to the text of the heading it sits under."""
+    found, heading = {}, None
+    for match in re.finditer(r'<h[1-6][^>]*>(.*?)</h[1-6]>|id="(id\.[^"]+)"', page_html, re.S):
+        if match[2] and heading:
+            found[match[2]] = heading
+        elif match[1] is not None:
+            text = html.unescape(re.sub(r"<[^>]+>", "", match[1])).strip()
+            heading = text or heading
+            found.update({name: heading for name in re.findall(r'id="(id\.[^"]+)"', match[1])})
+    return found
+
+
+def build_pages(body, images, bookmarks):
     numbers = iter(range(1, len(images) + 1))
 
     def link(_match):
@@ -109,7 +127,6 @@ def build_pages(body, images):
 
     pages = {
         "index.md": (
-            "# SSF2 Player Guide\n\n"
             f"**Google Drive source (source of truth):** {DOC_URL}\n\n"
             "This is a GitHub-hosted clone split into sections. See [README.md](README.md).\n\n"
             "---\n\n" + text[: headings[0].start()].strip() + "\n"
@@ -118,7 +135,7 @@ def build_pages(body, images):
     starts = [m.start() for m in headings] + [len(text)]
     for name, start, end in zip(SECTIONS, starts, starts[1:]):
         pages[name] = text[start:end].strip() + "\n"
-    return pages
+    return clean(pages, bookmarks)
 
 
 def find_oxipng():
@@ -135,8 +152,8 @@ def compress(data, tool):
 
 
 def sync(source, out, check, use_compression):
-    body, images = load_export(source)
-    pages = build_pages(body, images)
+    body, images, bookmarks = load_export(source)
+    pages = build_pages(body, images, bookmarks)
     wanted = {f"image{n}.png": data for n, (data, _width) in enumerate(images, 1)}
 
     # Hashes of the uncompressed sources, so compression never looks like drift.

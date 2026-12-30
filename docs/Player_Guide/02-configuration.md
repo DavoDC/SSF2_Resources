@@ -1,10 +1,6 @@
-# **2\. Configuration** {#2.-configuration}
+# **2\. Configuration**
 
----
-
-## 2.1 Keyboard {#2.1-keyboard}
-
----
+## 2.1 Keyboard
 
 I recommend using the keyboard controls, as most players do. Using a keyboard has some benefits and advantages. See [this article](https://medium.com/@smashflashbackroom/so-you-want-to-play-ssf2-how-to-control-the-game-with-a-keyboard-dc2935567c7b) for details.
 
@@ -14,17 +10,13 @@ If you are playing with your opponent locally on keyboard, you may want to try t
 
 ## 2.2 Controllers
 
----
+### **2.2.1 Controllers on Linux**
 
- {#2.2-controllers}
-
-### **2.2.1 Controllers on Linux** {#2.2.1-controllers-on-linux}
-
-You will need to use the Wine version of SSF2 to recognize controllers directly on Linux. See [this part of the guide](#1.1.3.3-wine-linux-installation). Alternatively, you can try getting a keymapper program to use controllers. This one has been reported to work well: [SC Controller](https://github.com/kozec/sc-controller) (Thx PseudoDistant\#4597).
+You will need to use the Wine version of SSF2 to recognize controllers directly on Linux. See [this part of the guide](01-setup.md#1133-wine-linux-installation). Alternatively, you can try getting a keymapper program to use controllers. This one has been reported to work well: [SC Controller](https://github.com/kozec/sc-controller) (Thx PseudoDistant\#4597).
 
 ---
 
-### **2.2.2 Controllers on Windows** {#2.2.2-controllers-on-windows}
+### **2.2.2 Controllers on Windows**
 
 To set up controllers on Windows, I recommend Artmagic’s Controller Video: [How to Properly Set Up Controllers in SSF2](https://www.youtube.com/watch?v=ts9LSncRKrs).
 
@@ -64,7 +56,7 @@ Try it with the game closed and see if the inputs are working correctly.
 
 ---
 
-### **2.2.3 Controller Advice** {#2.2.3-controller-advice}
+### **2.2.3 Controller Advice**
 
 If SSF2 doesn't recognize your controller, or if inputs aren’t registered: 
 
@@ -92,15 +84,13 @@ If your controller is causing your character to do the wrong moves and it feels 
 
 ---
 
-## 2.3 Settings/Options {#2.3-settings/options}
+## 2.3 Settings/Options
+
+<img src="images/image10.png" width="598">
 
 ---
 
-### **<img src="images/image10.png" width="598">**
-
-### ---
-
-### **2.3.1 Sounds Settings** {#2.3.1-sounds-settings}
+### **2.3.1 Sounds Settings**
 
 <img src="images/image11.png" width="486">
 
@@ -113,7 +103,7 @@ I recommend keeping Sound on and the highest relative to the others, because it 
 
 ---
 
-### **2.3.2 Quality/Graphics Settings** {#2.3.2-quality/graphics-settings}
+### **2.3.2 Quality/Graphics Settings**
 
 Having your graphics settings turned up too high can cause lag, both offline and online. Thus, it is recommended you **set your graphics quality to minimum**.
 
@@ -133,7 +123,7 @@ This is my personal recommendation for graphics settings:
 
 ---
 
-### **2.3.3 Controls Settings** {#2.3.3-controls-settings}
+### **2.3.3 Controls Settings**
 
 **<img src="images/image13.png" width="426">**
 
@@ -141,6 +131,6 @@ Keyboard players often turn **Tap Jump** and **Auto-Dash** on (although competit
 
 In regards to **Auto-Dash**, it can make your overall movement a lot faster and better once you get used to it, so I recommend it.
 
-Lastly, **C-Sticks** are useful for doing fast aerials and smash attacks \- I recommend using them highly. If you don’t know what they are, check the [Terminology](#6.-terminology) section.
+Lastly, **C-Sticks** are useful for doing fast aerials and smash attacks \- I recommend using them highly. If you don’t know what they are, check the [Terminology](06-terminology.md#6-terminology) section.
 
 ---

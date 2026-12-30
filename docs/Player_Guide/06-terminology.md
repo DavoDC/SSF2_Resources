@@ -1,6 +1,4 @@
-# **6\. Terminology** {#6.-terminology}
-
----
+# **6\. Terminology**
 
 | Term | Meaning |
 | ----- | ----- |
@@ -9,7 +7,7 @@
 | BF | “[Battlefield](https://mcleodgaming.fandom.com/wiki/Battlefield_\(Super_Smash_Flash_2\))”, a stage. |
 | Bo3 | “[Best of 3](https://en.wikipedia.org/wiki/Playoff_format#Best-of-three_playoff)”. Often done in the early sets of a tournament. |
 | Bo5 | “[Best of 5](https://en.wikipedia.org/wiki/Playoff_format#Best-of-five_playoff)”. Often done in the quarterfinals, semifinals and finals of a tournament. |
-| C-Stick | There are four C-Sticks on the [controls screen](#2.3.3-controls-settings) (C-UP, C-LEFT, C-DOWN, C-RIGHT). When activated while grounded, they perform uncharged [smash attacks](https://mcleodgaming.fandom.com/wiki/Smash_attack) in their respective directions. When activated in the air, similarly, they perform [aerials](https://mcleodgaming.fandom.com/wiki/Aerial_attack) in their respective directions. I recommend their usage since they can make performing attacks easier/faster. AKA “C-Sticks, C Stick, C Sticks”. |
+| C-Stick | There are four C-Sticks on the [controls screen](02-configuration.md#233-controls-settings) (C-UP, C-LEFT, C-DOWN, C-RIGHT). When activated while grounded, they perform uncharged [smash attacks](https://mcleodgaming.fandom.com/wiki/Smash_attack) in their respective directions. When activated in the air, similarly, they perform [aerials](https://mcleodgaming.fandom.com/wiki/Aerial_attack) in their respective directions. I recommend their usage since they can make performing attacks easier/faster. AKA “C-Sticks, C Stick, C Sticks”. |
 | CSS | “[Character Selection Screen](https://mcleodgaming.fandom.com/wiki/Character_selection_screen)”. |
 | CV | Combo video. For example, [this video](https://youtu.be/I_P_LerkzJo). |
 | D-Tilt | A down [tilt attack](https://mcleodgaming.fandom.com/wiki/Tilt_attack). |
@@ -32,7 +30,7 @@
 | Official | Often refers to the [official McLeod Gaming server](https://discord.com/invite/mcleodgaming).  |
 | OoS | “[Out of shield](https://mcleodgaming.fandom.com/wiki/Out_of_shield)” (options). |
 | PC | “[Pokémon Colosseum](https://mcleodgaming.fandom.com/wiki/Pok%C3%A9mon_Colosseum)”, a stage, or “Personal Computer”. |
-| P2P | “[Peer-to-peer](https://en.wikipedia.org/wiki/Peer-to-peer)”. See the [P2P Section](#3.8-peer-to-peer-\(p2p\)-connection-failed). |
+| P2P | “[Peer-to-peer](https://en.wikipedia.org/wiki/Peer-to-peer)”. See the [P2P Section](03-online-play.md#38-peer-to-peer-p2p-connection-failed). |
 | RAR | “[Reverse aerial rush](https://mcleodgaming.fandom.com/wiki/Reverse_aerial_rush)”. |
 | RC Dash | A special technique that gives you a speed boost off platforms. See [this video](https://youtu.be/-ystPgToC-0) for more details. AKA “Arsee Dash”, “Initial Dash Drop”. |
 | SD | “[Self-destruct](https://mcleodgaming.fandom.com/wiki/KO#Self-destruct)”. AKA “Suicide”. |
