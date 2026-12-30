@@ -1,5 +1,5 @@
 /docs/Player_Guide/RAW
 __pycache__/
 node_modules/
-.vitepress/cache/
-.vitepress/dist/
+**/.vitepress/cache/
+**/.vitepress/dist/
