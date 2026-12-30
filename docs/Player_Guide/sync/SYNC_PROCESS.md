@@ -18,6 +18,19 @@ Only Python is needed. No login or manual export: the script downloads the Doc's
 
 The front page ends with the date of the last sync that changed something. Google's public export carries no version number.
 
+## Where the copy differs from the Doc
+
+The website and the GitHub files are the same Markdown. Only these differ from the Doc, on purpose:
+
+| What | Google Doc | Website and GitHub |
+|------|------------|--------------------|
+| "Also available" line | points to the website | points to the Google Doc |
+| Foot of the front page | nothing | sync date and "About this copy" |
+| Linked screenshots | GitHub links | the image files themselves |
+| Contents and cross-references | links inside the Doc | links between section files |
+
+To change a line's wording for this copy, add it to `DIFFERENCES` in `sync_guide.py` and to this table.
+
 ## How it works
 
 | Taken from | What |

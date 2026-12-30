@@ -114,6 +114,16 @@ class SyncGuideTest(unittest.TestCase):
         index.write_text(old, encoding="utf-8", newline="\n")
         self.assertEqual(self.run_sync("--check").returncode, 0)
 
+    def test_the_docs_website_line_points_back_to_the_doc_here(self):
+        make_export(self.src)
+        guide = self.src / "guide.md"
+        line = r"*This guide is also available on GitHub pages at: [https\://x](https://davodc.github.io/SSF2_Resources/)*"
+        guide.write_text(guide.read_text(encoding="utf-8").replace("Contents", line, 1), encoding="utf-8")
+        self.run_sync()
+        text = (self.out / "index.md").read_text(encoding="utf-8")
+        self.assertIn("*This guide is also available as a [Google Doc](https://docs.google.com/", text)
+        self.assertNotIn("davodc.github.io", text)
+
     def test_mismatched_exports_abort_without_writing(self):
         make_export(self.src, md_images=[ORDERED[1], ORDERED[0], ORDERED[2]])
         result = self.run_sync()

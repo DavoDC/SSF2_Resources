@@ -48,7 +48,15 @@ HEADING_RE = re.compile(r"^# \*\*(\d+)\\\.", re.MULTILINE)
 DEFINITION_RE = re.compile(r"^\[(image\d+)\]:\s*<data:image/\w+;base64,([^>]+)>", re.MULTILINE)
 REF_RE = re.compile(r"!\[[^\]]*\]\[(image\d+)\]")
 IMG_TAG_RE = re.compile(r"<img\b[^>]*>")
-SYNCED_RE = re.compile(r"^Synced from the \[Google Doc\]\([^)]*\) on (\d+ \w+ \d{4})\.", re.MULTILINE)
+# Lines that must read differently in this copy than in the Doc (see SYNC_PROCESS.md).
+DIFFERENCES = [
+    # The Doc sends readers to the website; the website sends them back to the Doc.
+    (
+        re.compile(r"^\*This guide is also available .*\*[ \t]*$", re.MULTILINE),
+        f"*This guide is also available as a [Google Doc]({DOC_URL}).*",
+    ),
+]
+SYNCED_RE =re.compile(r"^Synced from the \[Google Doc\]\([^)]*\) on (\d+ \w+ \d{4})\.", re.MULTILINE)
 
 
 class ExportError(Exception):
@@ -127,9 +135,12 @@ def build_pages(body, images, bookmarks, synced):
     if found != list(range(1, len(SECTIONS) + 1)):
         raise ExportError(f"Expected sections 1 to {len(SECTIONS)}, found {found}.")
 
+    front = text[: headings[0].start()]
+    for pattern, replacement in DIFFERENCES:
+        front = pattern.sub(replacement, front)
     pages = {
         "index.md": (
-            text[: headings[0].start()].strip() + "\n\n---\n\n"
+            front.strip()+ "\n\n---\n\n"
             f"Synced from the [Google Doc]({DOC_URL}) on {synced}. [About this copy]"
             "(https://github.com/DavoDC/SSF2_Resources/tree/main/docs/Player_Guide).\n"
         )

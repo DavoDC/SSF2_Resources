@@ -4,7 +4,7 @@
 
 ## **Author:** davo1776
 
-*This guide is also available on GitHub pages at: [https\://davodc.github.io/SSF2\_Resources/](https://davodc.github.io/SSF2_Resources/)*
+*This guide is also available as a [Google Doc](https://docs.google.com/document/d/1l5VrAaWmLozu9qnwdjz6MGA9GyurlkgNF8t72eZ4-54).*
 
 ---
 
