@@ -1,9 +1,3 @@
-**Google Doc (source of truth):** https://docs.google.com/document/d/1l5VrAaWmLozu9qnwdjz6MGA9GyurlkgNF8t72eZ4-54
-
-This is a copy split into sections. [About this copy](https://github.com/DavoDC/SSF2_Resources/tree/main/docs/Player_Guide).
-
----
-
 <img src="images/image1.png" width="720">
 
 # SSF2 Player Guide
@@ -77,3 +71,5 @@ Each section is hyperlinked below to assist you in navigating the guide.
 - [7\. Remarks](07-remarks.md#7-remarks)
 
 ---
+
+Synced from the [Google Doc](https://docs.google.com/document/d/1l5VrAaWmLozu9qnwdjz6MGA9GyurlkgNF8t72eZ4-54) on 30 December 2026. [About this copy](https://github.com/DavoDC/SSF2_Resources/tree/main/docs/Player_Guide).

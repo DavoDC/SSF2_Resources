@@ -26,6 +26,7 @@ import sys
 import tempfile
 import urllib.request
 import zipfile
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -47,6 +48,7 @@ HEADING_RE = re.compile(r"^# \*\*(\d+)\\\.", re.MULTILINE)
 DEFINITION_RE = re.compile(r"^\[(image\d+)\]:\s*<data:image/\w+;base64,([^>]+)>", re.MULTILINE)
 REF_RE = re.compile(r"!\[[^\]]*\]\[(image\d+)\]")
 IMG_TAG_RE = re.compile(r"<img\b[^>]*>")
+SYNCED_RE = re.compile(r"^Synced from the \[Google Doc\]\([^)]*\) on (\d+ \w+ \d{4})\.", re.MULTILINE)
 
 
 class ExportError(Exception):
@@ -110,7 +112,7 @@ def bookmarks_in(page_html):
     return found
 
 
-def build_pages(body, images, bookmarks):
+def build_pages(body, images, bookmarks, synced):
     numbers = iter(range(1, len(images) + 1))
 
     def link(_match):
@@ -127,10 +129,9 @@ def build_pages(body, images, bookmarks):
 
     pages = {
         "index.md": (
-            f"**Google Doc (source of truth):** {DOC_URL}\n\n"
-            "This is a copy split into sections. [About this copy]"
-            "(https://github.com/DavoDC/SSF2_Resources/tree/main/docs/Player_Guide).\n\n"
-            "---\n\n" + text[: headings[0].start()].strip() + "\n"
+            text[: headings[0].start()].strip() + "\n\n---\n\n"
+            f"Synced from the [Google Doc]({DOC_URL}) on {synced}. [About this copy]"
+            "(https://github.com/DavoDC/SSF2_Resources/tree/main/docs/Player_Guide).\n"
         )
     }
     starts = [m.start() for m in headings] + [len(text)]
@@ -154,7 +155,11 @@ def compress(data, tool):
 
 def sync(source, out, check, use_compression):
     body, images, bookmarks = load_export(source)
-    pages = build_pages(body, images, bookmarks)
+    today = f"{date.today().day} {date.today():%B %Y}"
+    index = out / "index.md"
+    dated = SYNCED_RE.search(index.read_text(encoding="utf-8")) if index.exists() else None
+    # Built with the old date first, so that a new day alone is not a change.
+    pages = build_pages(body, images, bookmarks, dated[1] if dated else today)
     wanted = {f"image{n}.png": data for n, (data, _width) in enumerate(images, 1)}
 
     # Hashes of the uncompressed sources, so compression never looks like drift.
@@ -175,6 +180,9 @@ def sync(source, out, check, use_compression):
     print(f"{len(changes)} file(s) differ: {', '.join(changes)}")
     if check:
         return 1
+    pages = build_pages(body, images, bookmarks, today)
+    if "index.md" not in changed_pages:
+        changed_pages.append("index.md")
 
     tool = find_oxipng() if use_compression else None
     if use_compression and not tool:

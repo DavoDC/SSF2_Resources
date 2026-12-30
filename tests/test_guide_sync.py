@@ -1,6 +1,7 @@
 """Tests for docs/Player_Guide/sync/sync_guide.py. Offline: builds a tiny fake export."""
 
 import base64
+import re
 import struct
 import subprocess
 import sys
@@ -97,6 +98,21 @@ class SyncGuideTest(unittest.TestCase):
         self.run_sync()
         result = self.run_sync("--check")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_front_page_ends_with_when_it_was_synced(self):
+        make_export(self.src)
+        self.run_sync()
+        text = (self.out / "index.md").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("Contents"), text[:80])
+        self.assertRegex(text.rstrip().splitlines()[-1], r"Synced from the \[Google Doc\]\(.+\) on \d+ \w+ \d{4}\.")
+
+    def test_sync_date_only_moves_when_the_guide_changes(self):
+        make_export(self.src)
+        self.run_sync()
+        index = self.out / "index.md"
+        old = re.sub(r"on \d+ \w+ \d{4}\.", "on 1 January 2000.", index.read_text(encoding="utf-8"))
+        index.write_text(old, encoding="utf-8", newline="\n")
+        self.assertEqual(self.run_sync("--check").returncode, 0)
 
     def test_mismatched_exports_abort_without_writing(self):
         make_export(self.src, md_images=[ORDERED[1], ORDERED[0], ORDERED[2]])

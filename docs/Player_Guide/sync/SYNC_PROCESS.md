@@ -16,6 +16,8 @@ git diff docs/Player_Guide/                           # review, then commit
 
 Only Python is needed. No login or manual export: the script downloads the Doc's public export links.
 
+The front page ends with the date of the last sync that changed something. Google's public export carries no version number.
+
 ## How it works
 
 | Taken from | What |
