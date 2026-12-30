@@ -43,5 +43,15 @@ class SiteCheckTest(unittest.TestCase):
                 self.assertIn(expected, self.check(body))
 
 
+class FaviconTest(unittest.TestCase):
+    def test_site_declares_a_square_tab_icon(self):
+        guide = Path(__file__).resolve().parent.parent / "docs/Player_Guide"
+        config = (guide / ".vitepress/config.mjs").read_text(encoding="utf-8")
+        self.assertIn("rel: 'icon'", config)
+        self.assertIn("images/favicon.png", config)
+        header = (guide / "images/favicon.png").read_bytes()[:24]
+        self.assertEqual(header[16:20], header[20:24], "width and height differ")
+
+
 if __name__ == "__main__":
     unittest.main()

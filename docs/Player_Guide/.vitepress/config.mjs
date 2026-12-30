@@ -28,6 +28,7 @@ export default defineConfig({
   title: 'SSF2 Player Guide',
   description: 'Install, set up and play Super Smash Flash 2: controls, online play, replays and resources.',
   base: '/SSF2_Resources/',
+  head: [['link', { rel: 'icon', type: 'image/png', href: '/SSF2_Resources/images/favicon.png' }]],
   appearance: 'dark',
   srcExclude: ['README.md', 'CLAUDE.md', 'sync/**', 'RAW/**'],
   markdown: {
