@@ -136,6 +136,10 @@ class HostedFileTest(unittest.TestCase):
         )
         self.assertEqual(clean({"a.md": text})["a.md"], f"[a]({path}) [b]({path}) [c]({path})\n")
 
+    def test_github_permalink_becomes_relative(self):
+        link = f"https://github.com/DavoDC/SSF2_Resources/blob/{'a1b2c3d' * 5}/docs/Player_Guide/images/x.png"
+        self.assertEqual(clean({"a.md": f"[a]({link})\n"})["a.md"], "[a](images/x.png)\n")
+
     def test_every_hosted_file_is_in_the_repo(self):
         from clean_markdown import HOSTED
 

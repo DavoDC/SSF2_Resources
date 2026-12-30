@@ -18,7 +18,7 @@ HOSTED = {
 }
 DRIVE_RE = re.compile(r"https://drive\.google\.com/(?:file/d/|uc\?(?:export=\w+&)?id=)([\w-]+)[^)\s\"]*")
 # The Doc links to the files on GitHub; inside the guide those are relative.
-GITHUB_RE = re.compile(r"https://github\.com/DavoDC/SSF2_Resources/(?:blob|raw)/main/docs/Player_Guide/(images/[^)\s\"?#]+)[^)\s\"]*")
+GITHUB_RE = re.compile(r"https://github\.com/DavoDC/SSF2_Resources/(?:blob|raw)/(?:main|[0-9a-f]{7,40})/docs/Player_Guide/(images/[^)\s\"?#]+)[^)\s\"]*")
 
 
 def localise(text):
