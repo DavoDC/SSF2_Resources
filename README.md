@@ -15,7 +15,7 @@ A comprehensive collection of resources for **Super Smash Flash 2** - the free S
 
 ## SSF2 Player Guide
 
-**Read the full guide here:** [docs/Player_Guide/](docs/Player_Guide/)
+**Read the full guide here:** [davodc.github.io/SSF2_Resources](https://davodc.github.io/SSF2_Resources/) (with search and dark theme), or browse [docs/Player_Guide/](docs/Player_Guide/) on GitHub.
 
 A comprehensive guide written by davo1776 covering everything you need to know to play Super Smash Flash 2:
 
@@ -56,5 +56,4 @@ Follow the player guide setup section: [docs/Player_Guide/01-setup.md](docs/Play
 
 ---
 
-**Like this project?** Consider supporting the work:
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/G2G31WKOCN)
+**Like this project?** Consider supporting the work: [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/G2G31WKOCN)

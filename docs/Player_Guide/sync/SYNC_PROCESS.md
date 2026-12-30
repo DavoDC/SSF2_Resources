@@ -51,6 +51,17 @@ python docs/Player_Guide/sync/check_guide.py --doc DIR --shots      # also compa
 
 The preview is a close local stand-in for GitHub, not an exact copy. It does not show the Doc's dark theme, colours or centring, which GitHub does not allow.
 
+## Website
+
+The [website](https://davodc.github.io/SSF2_Resources/) is built by VitePress straight from the section files, and `.github/workflows/pages.yml` publishes it whenever they change on `main`. The sidebar is read from the headings, so there is nothing to keep in step by hand. To build and check it locally (Node.js needed):
+
+```bash
+cd docs/Player_Guide
+npm ci && npm run build
+python sync/check_site.py --shots     # broken links and anchors; screenshots go to RAW/site/
+npm run preview                       # browse it on localhost
+```
+
 ## Compression (optional)
 
 If [oxipng](https://github.com/oxipng/oxipng/releases) is on `PATH`, or extracted to `docs/Player_Guide/RAW/oxipng-*/`, new images are compressed losslessly. Without it they are saved as downloaded.

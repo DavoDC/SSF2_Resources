@@ -1,6 +1,6 @@
-**Google Drive source (source of truth):** https://docs.google.com/document/d/1l5VrAaWmLozu9qnwdjz6MGA9GyurlkgNF8t72eZ4-54
+**Google Doc (source of truth):** https://docs.google.com/document/d/1l5VrAaWmLozu9qnwdjz6MGA9GyurlkgNF8t72eZ4-54
 
-This is a GitHub-hosted clone split into sections. See [README.md](README.md).
+This is a copy split into sections. [About this copy](https://github.com/DavoDC/SSF2_Resources/tree/main/docs/Player_Guide).
 
 ---
 

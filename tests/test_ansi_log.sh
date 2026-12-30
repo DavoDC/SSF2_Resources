@@ -32,7 +32,7 @@ echo ""
 echo "T2: piped dry-run run writes no escape codes to stdout or the log file"
 TEMP_DIR="$(mktemp -d)"
 (
-    cd "$TEMP_DIR" && bash "$INSTALL_SCRIPT" <<< "C" 2>&1 | tee "$TEMP_DIR/stdout.txt" > /dev/null
+    cd "$TEMP_DIR" && DRY_RUN=true bash "$INSTALL_SCRIPT" <<< "C" 2>&1 | tee "$TEMP_DIR/stdout.txt" > /dev/null
 )
 # The log is written by a tee/sed pair that may finish after the script exits.
 tries=50

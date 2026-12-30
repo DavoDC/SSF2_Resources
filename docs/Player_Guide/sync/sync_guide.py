@@ -127,8 +127,9 @@ def build_pages(body, images, bookmarks):
 
     pages = {
         "index.md": (
-            f"**Google Drive source (source of truth):** {DOC_URL}\n\n"
-            "This is a GitHub-hosted clone split into sections. See [README.md](README.md).\n\n"
+            f"**Google Doc (source of truth):** {DOC_URL}\n\n"
+            "This is a copy split into sections. [About this copy]"
+            "(https://github.com/DavoDC/SSF2_Resources/tree/main/docs/Player_Guide).\n\n"
             "---\n\n" + text[: headings[0].start()].strip() + "\n"
         )
     }
