@@ -10,7 +10,7 @@ This is a copy split into sections. [About this copy](https://github.com/DavoDC/
 
 ## **Author:** davo1776
 
-*This guide is also available in Markdown format in the [SSF2 Resources](https://github.com/DavoDC/SSF2_Resources) repository on GitHub.*
+*This guide is also available on GitHub pages at: [https\://davodc.github.io/SSF2\_Resources/](https://davodc.github.io/SSF2_Resources/)*
 
 ---
 
